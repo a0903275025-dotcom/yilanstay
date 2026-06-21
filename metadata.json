@@ -1,0 +1,8 @@
+{
+  "name": "Yilan Stay (yilanstay.xn--kpry57d)",
+  "description": "宜蘭指標型民宿訂房官方網站 (yilanstay.xn--kpry57d / yilanstay.台灣)。結合 AI 智慧找房，提供合法與未登記業者資訊，合法業者優先推廣。免平台費、免管理費，致力於消除民宿亂象，給旅客安心、快速的找房體驗。",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ]
+}

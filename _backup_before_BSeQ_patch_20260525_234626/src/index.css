@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#020617] text-white antialiased;
+  }
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Glassmorphism & Glimmer Utilities */
+.glass-amber {
+  background: rgba(255, 191, 0, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 191, 0, 0.3);
+}
+
+.glass-laguna {
+  background: rgba(0, 51, 102, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glow-amber {
+  box-shadow: 0 0 15px rgba(255, 191, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.glow-amber:hover {
+  box-shadow: 0 0 25px rgba(255, 191, 0, 0.6);
+}
+
+.text-glimmer {
+  background: linear-gradient(
+    to right, 
+    #FFBF00, #FFFFFF, #FFBF00
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-reverse {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes chameleon {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Fix: remove border-[#FF007F]/40 visual leak anomalies */
+.border-\[\#FF007F\]\/40,
+.border-\[\#FF007F\]\/40:hover,
+.border-\[\#FF007F\]\/40:focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.animate-marquee {
+  display: flex;
+  flex-wrap: nowrap;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: inline-block;
+  animation: marquee-reverse 15s linear infinite;
+}
+
+.animate-chameleon {
+  background: linear-gradient(
+    to right, 
+    #FFBF00, #FBBF24, #D97706, #FFBF00
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: chameleon 6s linear infinite;
+}
+
+.animate-brand-gradient {
+  background: linear-gradient(
+    to right, 
+    #FFBF00, #FFFFFF, #D97706, #FFBF00
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-flow 6s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: inline-block;
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee-extra-slow {
+  display: flex;
+  flex-wrap: nowrap;
+  animation: marquee 40s linear infinite;
+}
+
+/* DatePicker Custom Styles */
+.react-datepicker {
+  background-color: #001F3F !important; /* laguna blue background */
+  border-radius: 1.5rem !important;
+  border: 1px solid rgba(255, 191, 0, 0.3) !important;
+  box-shadow: 0 0 20px rgba(255, 191, 0, 0.2) !important;
+  font-family: inherit !important;
+  color: white !important;
+}
+
+.react-datepicker__header {
+  background-color: #002B5B !important;
+  border-bottom: 1px solid rgba(255, 191, 0, 0.2) !important;
+  border-top-left-radius: 1.5rem !important;
+  border-top-right-radius: 1.5rem !important;
+}
+
+.react-datepicker__current-month, .react-datepicker__day-name {
+  color: #FFBF00 !important;
+  font-weight: 900 !important;
+}
+
+.react-datepicker__day {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.react-datepicker__day--selected {
+  background-color: #FFBF00 !important;
+  color: #000 !important;
+  font-weight: 900 !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 0 10px #FFBF00 !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: rgba(255, 191, 0, 0.2) !important;
+  border-radius: 0.75rem !important;
+}

@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "bandbs": {
+      "title": "B&B Listing",
+      "description": "Information about a B&B property in 宜蘭民宿.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "address": { "type": "string" },
+        "region": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "isLegal": { "type": "boolean" },
+        "imageUrl": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "commissionRate": { "type": "number" },
+        "contactPhone": { "type": "string" },
+        "isClaimed": { "type": "boolean" },
+        "priority": { "type": "number" },
+        "totalRooms": { "type": "number" },
+        "maxPeople": { "type": "number" },
+        "roomTypes": { "type": "array", "items": { "type": "string" } },
+        "lowestPriceGuaranteed": { "type": "boolean" },
+        "warningCount": { "type": "number" },
+        "verificationCode": { "type": "string" },
+        "legalProofUrl": { "type": "string" },
+        "trackingId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "detailedDescription": { "type": "string" },
+        "photos": { "type": "array", "items": { "type": "string" } },
+        "mapUrl": { "type": "string" }
+      },
+      "required": ["name", "region", "price", "isLegal"]
+    },
+    "bookings": {
+      "title": "Booking",
+      "description": "Records of B&B bookings made by users.",
+      "type": "object",
+      "properties": {
+        "bAndBId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "checkInDate": { "type": "string" },
+        "checkOutDate": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionAmount": { "type": "number" },
+        "trackedUserId": { "type": "string" },
+        "status": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paidAt": { "type": "string" }
+      },
+      "required": ["bAndBId", "userEmail", "totalAmount", "status"]
+    },
+    "users": {
+      "title": "User Profile",
+      "description": "User account information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "operator", "traveler"] },
+        "claimedBAndBIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "leads": {
+      "title": "Lead",
+      "description": "Contact information for potential customers.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "contact": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "required": ["contact", "createdAt"]
+    },
+    "messages": {
+      "title": "Message",
+      "description": "Chat messages between users and hosts.",
+      "type": "object",
+      "properties": {
+        "bAndBId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "trackedSenderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userEmail": { "type": "string" }
+      },
+      "required": ["bAndBId", "senderId", "content", "timestamp"]
+    },
+    "claim_requests": {
+      "title": "Claim Request",
+      "description": "Requests from owners to claim their B&B.",
+      "type": "object",
+      "properties": {
+        "bandbName": { "type": "string" },
+        "email": { "type": "string" },
+        "isLegal": { "type": "boolean" },
+        "vendor_id": { "type": "string", "pattern": "^,[^,]+,$", "description": "最高指令：ID前後必須包含逗號" },
+        "owner_id": { "type": "string", "pattern": "^,[^,]+,$", "description": "最高指令：ID前後必須包含逗號" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["bandbName", "email", "status", "createdAt", "vendor_id", "owner_id"]
+    },
+    "settings": {
+      "title": "Platform Settings",
+      "description": "Global platform configuration.",
+      "type": "object",
+      "properties": {
+        "announcement": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "platformInfo": { "type": "string" }
+      },
+      "required": ["contactEmail"]
+    }
+  },
+  "firestore": {
+    "/bandbs/{bandbId}": { "schema": "bandbs", "description": "B&B listings." },
+    "/bookings/{bookingId}": { "schema": "bookings", "description": "Booking records." },
+    "/users/{userId}": { "schema": "users", "description": "User profiles." },
+    "/leads/{leadId}": { "schema": "leads", "description": "Lead captures." },
+    "/messages/{messageId}": { "schema": "messages", "description": "Chat messages." },
+    "/claim_requests/{requestId}": { "schema": "claim_requests", "description": "B&B claim requests." },
+    "/settings/platform": { "schema": "settings", "description": "Global platform settings." }
+  }
+}

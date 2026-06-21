@@ -1,0 +1,32 @@
+[
+  {
+    "id": "bnb_001",
+    "name": "宜蘭煙波雲頂民宿",
+    "price": 3800,
+    "address": "宜蘭縣礁溪鄉大忠路",
+    "isLegal": true,
+    "imageUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=1200",
+    "description": "宜蘭旗艦首選，絕美雲頂景觀。",
+    "isClaimed": true
+  },
+  {
+    "id": "bnb_002",
+    "name": "羅東森活美學",
+    "price": 2800,
+    "address": "宜蘭縣羅東鎮復興路",
+    "isLegal": true,
+    "imageUrl": "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=1200",
+    "description": "精品美學設計，靠近羅東夜市。",
+    "isClaimed": true
+  },
+  {
+    "id": "bnb_003",
+    "name": "星空之海海景民宿",
+    "price": 4500,
+    "address": "宜蘭縣頭城鎮濱海路",
+    "isLegal": true,
+    "imageUrl": "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&q=80&w=1200",
+    "description": "與太平洋共眠，絕美龜山島海景。",
+    "isClaimed": true
+  }
+]

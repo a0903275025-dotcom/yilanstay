@@ -1,0 +1,290 @@
+import React, { useState, useMemo } from 'react';
+import { 
+  MapPin, 
+  Calendar, 
+  Users,
+  Sparkles,
+  X
+} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useAppContext } from '../context/AppContext';
+import Navbar from '../components/Navbar';
+import BBCard from '../components/BBCard';
+import { Vendor } from '../types';
+
+const Home: React.FC = () => {
+  const { bandbs, vendors, platformSettings, trackEvent } = useAppContext();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState('宜蘭全境');
+  const [selectedCategory, setSelectedCategory] = useState('所有民宿');
+  const [selectedVendor, setSelectedVendor] = useState<Vendor | null>(null);
+
+  const activeVendors = useMemo(() => vendors.filter(v => v.isActive), [vendors]);
+
+  const handleSearch = () => {
+    trackEvent('ai_search_click', { query: searchQuery });
+  };
+
+  const filteredListings = useMemo(() => {
+    return bandbs
+      .filter(b => b.isLegal)
+      .filter(b => {
+        if (selectedLocation === '宜蘭全境') return true;
+        return b.region === selectedLocation;
+      })
+      .filter(b => {
+        if (selectedCategory === '所有民宿') return true;
+        return b.category === selectedCategory;
+      })
+      .filter(b => {
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        return b.name.toLowerCase().includes(q) || b.address.toLowerCase().includes(q);
+      })
+      .sort((a, b) => {
+        // 【霸主指令】排序邏輯：利潤 > 品質 > 廣告權重
+        const profitScore = (type: string | undefined) => (type === '獨棟' ? 1000 : (type === '兩人房' ? 500 : 100));
+        const totalA = profitScore(a.type) + ((a.rating || 0) * 10) + ((a.pay_weight || 0) * 50);
+        const totalB = profitScore(b.type) + ((b.rating || 0) * 10) + ((b.pay_weight || 0) * 50);
+        return totalB - totalA;
+      });
+  }, [bandbs, selectedLocation, selectedCategory, searchQuery]);
+
+  return (
+    <div className="min-h-screen bg-[#020617] text-white font-sans selection:bg-[#39FF14]/30 selection:text-[#39FF14] overflow-x-hidden">
+      <Navbar />
+      
+      {/* 跑馬燈 (頂部系統公告) */}
+      <div className="bg-white/5 backdrop-blur-md border-b border-white/10 py-2 overflow-hidden whitespace-nowrap z-50 relative">
+        <div className="animate-marquee inline-block text-blue-300/40 text-[9px] font-bold tracking-[0.4em] uppercase">
+          {platformSettings.announcement || "Yilan Stay · Starry AI Money Engine · 2.0 旗艦對接 · 歡迎優質業者加盟認領"} 
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+          {platformSettings.announcement}
+        </div>
+      </div>
+
+      {/* Hero Section: 100% 精準復原並調整位置 */}
+      <section className="relative min-h-[85vh] flex flex-col items-center justify-center px-6 overflow-hidden">
+        {/* 背景素材：嚴禁修改材質 */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/yilan_night_view_hero.png" 
+            alt="Yilan Night View" 
+            className="w-full h-full object-cover scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-[#020617]"></div>
+        </div>
+
+        {/* 1. Yilan Stay 旗艦 Logo (鎖定原本樣式) */}
+        <div className="relative z-10 flex flex-col items-center mb-10 mt-16 animate-fade-in text-center">
+          <h1 className="text-7xl md:text-9xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-purple-400 to-pink-500 drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+            Yilan Stay
+          </h1>
+          <div className="mt-4 px-6 py-1.5 bg-gradient-to-r from-amber-400 to-yellow-600 rounded-full shadow-lg border border-white/20 inline-flex items-center">
+            <span className="text-[10px] md:text-xs font-black text-black tracking-[0.2em] flex items-center gap-1">
+              ★ 宜蘭指標型民宿訂房平台
+            </span>
+          </div>
+        </div>
+
+        {/* 2. 導覽組合 (搜尋 + 跑馬燈 + 按鈕)：精確移至中心空白區域 */}
+        <div className="relative z-10 w-full max-w-2xl flex flex-col items-center gap-6 my-6">
+          
+          {/* AI 智慧搜尋：白色精品框 */}
+          <motion.section 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="w-full group"
+          >
+            <div className="relative bg-white rounded-full flex items-center p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.3)] border-2 border-transparent focus-within:border-[#39FF14] transition-all overflow-hidden lg:h-18">
+               <div className="pl-6 text-[#39FF14] shrink-0">
+                  <Sparkles size={24} className="animate-pulse" />
+               </div>
+               <input 
+                  type="text" 
+                  placeholder="輸入需求，如：礁溪 4人房 泳池" 
+                  className="w-full bg-transparent border-none focus:ring-0 text-slate-800 text-lg font-bold placeholder-slate-300 px-4"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+               />
+               <button 
+                  onClick={handleSearch}
+                  className="bg-[#39FF14] hover:bg-[#CCFF00] text-black w-14 h-14 md:w-32 md:h-14 lg:h-15 rounded-full flex items-center justify-center transition-all transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(57,255,20,0.3)] cursor-pointer group"
+               >
+                  <div className="md:hidden">
+                     <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" className="text-black"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  </div>
+                  <span className="hidden md:block text-sm font-black tracking-widest">AI 搜尋</span>
+               </button>
+            </div>
+          </motion.section>
+
+          {/* 3. 業者慢速跑馬燈 (精準植入) */}
+          {activeVendors.length > 0 && (
+            <div className="w-full relative z-10 group bg-black/20 backdrop-blur-sm rounded-xl py-2 px-4">
+              <div className="overflow-hidden whitespace-nowrap border-y border-white/5 py-3">
+                <div 
+                  className="inline-block animate-marquee-slow hover:[animation-play-state:paused] cursor-pointer"
+                  style={{ animationDuration: '45s' }}
+                >
+                  {activeVendors.concat(activeVendors).map((v, i) => (
+                    <span 
+                      key={i} 
+                      onClick={() => setSelectedVendor(v)}
+                      className="mx-12 text-sm font-bold tracking-[0.15em] text-blue-300/40 hover:text-[#39FF14] transition-colors uppercase"
+                    >
+                      [{v.region || "宜蘭"}] ｜ {v.name}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 4. 導覽功能按鈕 (藍、綠、紅) */}
+          <div className="flex flex-wrap justify-center gap-4 w-full px-4">
+             <button onClick={() => setSelectedLocation('宜蘭全境')} className="flex items-center gap-2 px-6 py-4 bg-blue-600/90 rounded-[1.8rem] text-white font-black text-xs md:text-sm shadow-xl backdrop-blur-md border border-white/10 hover:scale-105 transition-all">
+                <MapPin size={16} /> 宜蘭全境
+             </button>
+             <button className="flex items-center gap-2 px-6 py-4 bg-[#059669]/90 rounded-[1.8rem] text-white font-black text-xs md:text-sm shadow-xl backdrop-blur-md border border-white/10 hover:scale-105 transition-all">
+                <Calendar size={16} /> 2026/3/26
+             </button>
+             <button className="flex items-center gap-2 px-6 py-4 bg-[#e11d48]/90 rounded-[1.8rem] text-white font-black text-xs md:text-sm shadow-xl backdrop-blur-md border border-white/10 hover:scale-105 transition-all">
+                <Users size={16} /> 兩人房
+             </button>
+          </div>
+        </div>
+
+        {/* 5. 黑色透明公告跑馬燈 (底部系統標註) */}
+        <div className="relative z-10 w-full max-w-3xl mt-12 mb-8">
+           <div className="bg-black/60 backdrop-blur-md border-y border-white/5 py-4 overflow-hidden rounded-2xl shadow-2xl">
+              <div className="animate-marquee inline-block text-[#39FF14] text-xs md:text-sm font-black tracking-widest px-4">
+                 宜蘭優質民宿保證最低價 ｜ 如有發現價格不是最低，查證屬實送半年訂房全部九折！ ｜ 官方認證 2.0 旗艦對接
+              </div>
+           </div>
+        </div>
+      </section>
+
+      {/* 民宿列表 Section */}
+      <main className="max-w-7xl mx-auto px-6 py-24 bg-gradient-to-b from-white/5 to-transparent">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-16">
+          <div className="text-center md:text-left">
+            <h2 className="text-3xl font-black tracking-[0.1em] text-white">精選宜蘭民宿</h2>
+            <p className="text-slate-500 mt-2 font-bold tracking-widest text-[10px] uppercase opacity-60">Handpicked Legal Listings · Starry AI Verified</p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3">
+            {['所有民宿', '兩人房', '四人房', '包棟民宿', '特色民宿'].map(cat => (
+              <button 
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-6 py-2.5 rounded-xl text-xs font-black transition-all tracking-[0.2em] uppercase border ${selectedCategory === cat ? 'bg-[#39FF14] border-[#39FF14] text-black shadow-lg shadow-[#39FF14]/20' : 'bg-white/5 text-slate-500 border-white/10 hover:bg-white/10'}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 【統帥指令】利潤骨骼：一排兩格收割牆 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 px-4 py-10">
+          {filteredListings.map((item, idx) => (
+            <motion.div 
+              key={item.id}
+              layout
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.05 }}
+              className="bg-white/5 backdrop-blur-3xl p-8 rounded-[3rem] border border-white/10 hover:border-[#FF1493]/50 hover:shadow-[0_0_50px_rgba(255,20,147,0.2)] transition-all cursor-pointer group flex flex-col justify-between"
+            >
+              {/* 頂部：排名與房型標籤 (抓緊獨棟高利潤) */}
+              <div className="flex justify-between items-start mb-6">
+                <span className="text-5xl font-black text-white/10 group-hover:text-[#FF1493] transition-colors leading-none">
+                  {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                </span>
+                <span className={`px-5 py-1.5 rounded-full text-xs font-black tracking-widest uppercase ${item.type === '獨棟' ? 'bg-amber-400 text-black shadow-[0_0_20px_rgba(251,191,36,0.5)]' : 'bg-blue-500 text-white'}`}>
+                  {item.type || '精選房型'}
+                </span>
+              </div>
+
+              {/* 中間：業者名稱與價位 */}
+              <div>
+                <h5 className="font-black text-white text-2xl mb-2 group-hover:text-[#FF1493] transition-colors">{item.name}</h5>
+                <p className="text-[#FF1493] font-black text-xl mb-6">NT$ {item.price.toLocaleString()} 起</p>
+              </div>
+
+              {/* 底部：星級評分與預約按鈕 */}
+              <div className="pt-6 border-t border-white/10 flex justify-between items-center mt-auto">
+                <div className="flex items-center gap-2">
+                  <Star className="w-5 h-5 text-amber-400 fill-current" />
+                  <span className="text-sm font-black text-zinc-400">Google {item.rating || 4.5} 星</span>
+                </div>
+                
+                {/* 預約金收割按鈕 */}
+                <button className="bg-white text-black px-6 py-3 rounded-2xl text-xs font-black hover:bg-[#FF1493] hover:text-white transition-all flex items-center gap-2 uppercase tracking-widest shadow-xl">
+                  支付 10% 預約金 <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <style>{`
+          /* 清除全域 CSS 過時影響 */
+          .top-marquee span, .top-marquee div {
+              font-size: 3rem !important; /* 恢復並微調至霸主指示 */
+          }
+        `}</style>
+        
+        {filteredListings.length === 0 && (
+          <div className="py-40 text-center opacity-20">
+            <Sparkles size={64} className="mx-auto mb-6 text-slate-400" />
+            <p className="text-2xl font-black tracking-widest uppercase">No matching listings found</p>
+          </div>
+        )}
+      </main>
+
+      {/* 互動視窗：適中尺寸 Moderate Vendor Modal */}
+      <AnimatePresence>
+        {selectedVendor && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedVendor(null)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-md"
+            />
+            <motion.div 
+              initial={{ y: 50, opacity: 0, scale: 0.9 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 50, opacity: 0, scale: 0.9 }}
+              className="relative w-full max-w-[440px] bg-[#0f172a] border border-white/10 rounded-[2.5rem] p-10 overflow-hidden shadow-2xl"
+            >
+              <div className="absolute top-0 right-0 p-6">
+                <button onClick={() => setSelectedVendor(null)} className="p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors">
+                  <X size={20} className="text-white/60" />
+                </button>
+              </div>
+              <div className="mt-4">
+                <div className="text-[10px] text-[#39FF14] font-black tracking-[0.4em] uppercase mb-4">Official Partner</div>
+                <h3 className="text-3xl font-black mb-6 tracking-tight text-white">{selectedVendor.name}</h3>
+                <p className="text-slate-400 leading-relaxed tracking-wide text-sm mb-12">
+                  {selectedVendor.description || "這是一家通過 Starry AI 認證的官方合作業者項目。我們確保為您提供最優質的宜蘭住宿體驗。"}
+                </p>
+                <button 
+                  onClick={() => setSelectedVendor(null)}
+                  className="w-full py-4 bg-white text-black font-black rounded-2xl hover:bg-slate-200 transition-all tracking-[0.2em] uppercase"
+                >
+                  關閉預覽
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default Home;

@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Serif TC", serif;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 40s linear infinite;
+}
+
+.animate-marquee-slow {
+  display: inline-block;
+  animation: marquee 60s linear infinite;
+}
+
+.neon-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+               0 0 20px rgba(255, 255, 255, 0.4),
+               0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.neon-border {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.glass-card {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* DatePicker Custom Styles */
+.react-datepicker {
+  background-color: #fff1f2 !important; /* light pink background */
+  border-radius: 1.5rem !important;
+  border: none !important;
+  font-family: inherit !important;
+}
+
+.react-datepicker__header {
+  background-color: #ffe4e6 !important; /* slightly darker pink for header */
+  border-bottom: 1px solid #fecdd3 !important;
+  border-top-left-radius: 1.5rem !important;
+  border-top-right-radius: 1.5rem !important;
+}
+
+.react-datepicker__day-name {
+  font-weight: 800 !important;
+  color: #4b5563 !important;
+}
+
+/* Weekday colors (Mon-Fri) */
+.date-picker-day-weekday {
+  color: #0ea5e9 !important; /* light blue */
+  font-weight: 700 !important;
+}
+
+/* Weekend colors (Sat-Sun) */
+.date-picker-day-weekend {
+  color: #f43f5e !important; /* pink/rose */
+  font-weight: 700 !important;
+}
+
+.react-datepicker__day--selected {
+  background-color: #f43f5e !important;
+  color: white !important;
+  border-radius: 0.75rem !important;
+}
+
+.react-datepicker__day--in-range {
+  background-color: #fecdd3 !important;
+  color: #881337 !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #fda4af !important;
+  border-radius: 0.75rem !important;
+}

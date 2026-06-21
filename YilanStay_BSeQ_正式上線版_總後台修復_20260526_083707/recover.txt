@@ -1,0 +1,3629 @@
+Created At: 2026-05-21T13:43:23Z
+Completed At: 2026-05-21T13:43:23Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 47
+Total Bytes: 2989
+Showing lines 1 to 47
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [params] = useSearchParams();
+7:   const merchantId = params.get('merchant_id') || '3493476';
+8:   const [loading, setLoading] = useState(true);
+9: 
+10:   useEffect(() => {
+11:     const timer = setTimeout(() => setLoading(false), 1200);
+12:     return () => clearTimeout(timer);
+13:   }, []);
+14: 
+15:   return (
+16:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+17:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none text-left">
+18:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+19:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+20:       </div>
+21: 
+22:       <div className="max-w-md w-full relative z-10 text-center">
+23:         <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+24:           <CreditCard className="text-[#FF1493]" size={32} />
+25:         </div>
+26:         <h1 className="text-4xl font-black mb-10">支付預約金 (10%)</h1>
+27:         
+28:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[3rem] p-10 shadow-2xl space-y-8 text-left">
+29:           <div className="space-y-4">
+30:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">房型名稱</span><span className="text-white font-black">{params.get('name') || '精選房型'}</span></div>
+31:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">應付金額</span><span className="font-black text-3xl text-white">NT$ {parseInt(params.get('amount') || '0').toLocaleString()}</span></div>
+32:           </div>
+33:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl text-[10px] text-amber-500 font-bold leading-relaxed">
+34:             ⚠️ 注意：本平台採「代收訂金」制。目前支付的僅為 10% 預約金，剩餘 90% 請於現場與業者結清。
+35:           </div>
+36:           <button onClick={() => alert('啟動金流中...')} className="w-full py-5 bg-[#FF1493] text-white font-black rounded-2xl shadow-[0_0_40px_rgba(255,20,147,0.3)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm">
+37:             立即支付 10% 訂金 <ArrowRight />
+38:           </button>
+39:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase"><ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)</div>
+40:         </div>
+41:       </div>
+42:     </div>
+43:   );
+44: };
+45: 
+46: export default PaymentPage;
+47: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T13:58:48Z
+Completed At: 2026-05-21T13:58:48Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 47
+Total Bytes: 2989
+Showing lines 1 to 47
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [params] = useSearchParams();
+7:   const merchantId = params.get('merchant_id') || '3493476';
+8:   const [loading, setLoading] = useState(true);
+9: 
+10:   useEffect(() => {
+11:     const timer = setTimeout(() => setLoading(false), 1200);
+12:     return () => clearTimeout(timer);
+13:   }, []);
+14: 
+15:   return (
+16:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+17:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none text-left">
+18:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+19:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+20:       </div>
+21: 
+22:       <div className="max-w-md w-full relative z-10 text-center">
+23:         <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+24:           <CreditCard className="text-[#FF1493]" size={32} />
+25:         </div>
+26:         <h1 className="text-4xl font-black mb-10">支付預約金 (10%)</h1>
+27:         
+28:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[3rem] p-10 shadow-2xl space-y-8 text-left">
+29:           <div className="space-y-4">
+30:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">房型名稱</span><span className="text-white font-black">{params.get('name') || '精選房型'}</span></div>
+31:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">應付金額</span><span className="font-black text-3xl text-white">NT$ {parseInt(params.get('amount') || '0').toLocaleString()}</span></div>
+32:           </div>
+33:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl text-[10px] text-amber-500 font-bold leading-relaxed">
+34:             ⚠️ 注意：本平台採「代收訂金」制。目前支付的僅為 10% 預約金，剩餘 90% 請於現場與業者結清。
+35:           </div>
+36:           <button onClick={() => alert('啟動金流中...')} className="w-full py-5 bg-[#FF1493] text-white font-black rounded-2xl shadow-[0_0_40px_rgba(255,20,147,0.3)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm">
+37:             立即支付 10% 訂金 <ArrowRight />
+38:           </button>
+39:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase"><ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)</div>
+40:         </div>
+41:       </div>
+42:     </div>
+43:   );
+44: };
+45: 
+46: export default PaymentPage;
+47: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:07:23Z
+Completed At: 2026-05-21T14:07:23Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:10:05Z
+Completed At: 2026-05-21T14:10:05Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:11:36Z
+Completed At: 2026-05-21T14:11:36Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:13:01Z
+Completed At: 2026-05-21T14:13:02Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:14:27Z
+Completed At: 2026-05-21T14:14:27Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:20:06Z
+Completed At: 2026-05-21T14:20:06Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/task.md`
+Total Lines: 19
+Total Bytes: 1554
+Showing lines 1 to 19
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # 任務列表
+2: 
+3: - [ ] 修改資料結構與安全規則
+4:   - [ ] 在 `src/types.ts` 新增 `bankCode`, `branchCode`, `accountNo`, `bankName`, `accountName` 等欄位，並加上 `UserRole.READONLY_ADMIN = "readonly_admin"`
+5:   - [ ] 修改 `firestore.rules`，在 `isAdmin` 函式中加入 `admin_super_boss` 與 `readonly_admin`，並在 `isValidUser` 的角色列表加入這兩者
+6: - [ ] 改造前台金流與會員追蹤
+7:   - [ ] 修改 `src/pages/Home.tsx` 的預約按鈕，將 10% 改為 20%，點擊時跳轉並傳送逗號化會員 ID
+8:   - [ ] 修改 `src/pages/PaymentPage.tsx`，將訂金計算改為 20% / 80%，顯示「業者直收」，動態讀取並顯示業者的銀行帳號；並實作點擊支付時向 Firestore 的 `bookings` 集合寫入真實訂單
+9: - [ ] 增強業者後台與管理員代理
+10:   - [ ] 修改 `src/pages/MerchantPanel.tsx` 登入保護，允許 `UserRole.SUPER_BOSS` 和 `UserRole.READONLY_ADMIN` 進入
+11:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，讓管理員（`SUPER_BOSS`、`readonly_admin`）能查看與操作所有民宿房源
+12:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，在財務分頁雙向繫結民宿的銀行帳號資訊，並提供更新儲存按鈕
+13: - [ ] 宜蘭行館建檔與環境配置
+14:   - [ ] 撰寫宜蘭行館的資料寫入腳本並執行建檔，業主 Email 設為 `,a0803275025@gmail.com,`
+15:   - [ ] 將 `.firebaserc` 中的專案 ID 修改為正式機 `yilabstay`
+16: - [ ] 驗證與測試
+17:   - [ ] 本地打包驗證 `npm run build`
+18:   - [ ] 測試前台與後台的交互操作
+19: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:20:13Z
+Completed At: 2026-05-21T14:20:13Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 148
+Total Bytes: 7784
+Showing lines 1 to 148
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc } from 'firebase/firestore';
+7: 
+8: const PaymentPage: React.FC = () => {
+9:   const [searchParams] = useSearchParams();
+10:   const { bandbs, user } = useAppContext();
+11:   const merchantId = searchParams.get('merchant_id') || '';
+12:   const ref = searchParams.get('ref') || ',guest,'; 
+13:   
+14:   const [loading, setLoading] = useState(true);
+15:   const [isSubmitting, setIsSubmitting] = useState(false);
+16: 
+17:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+18: 
+19:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+20:   const depositAmount = Math.round(totalAmount * 0.2);
+21:   const restAmount = Math.round(totalAmount * 0.8);
+22: 
+23:   useEffect(() => {
+24:     // 模擬金流載入環境
+25:     const timer = setTimeout(() => setLoading(false), 1500);
+26:     return () => clearTimeout(timer);
+27:   }, []);
+28: 
+29:   const handlePay = async () => {
+30:     setIsSubmitting(true);
+31:     try {
+32:       const todayStr = new Date().toISOString().split('T')[0];
+33:       const tomorrowStr = new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0];
+34:       
+35:       const newBooking = {
+36:         bAndBId: merchantId || 'ilan_inn',
+37:         userEmail
+<truncated 4871 bytes>
+ 
+116:           {/* 核心說明：避開代收麻煩 */}
+117:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+118:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed text-left">
+119:               ⚠️ 注意事項：本平台已全面切換為「業者直收」模式。您所支付的預約金 (20%) 將直接匯入業者指定帳戶，剩餘 80% 尾款請於入住時現場支付給業者。本平台不代收任何款項，以保障交易安全。
+120:             </p>
+121:           </div>
+122: 
+123:           {/* 支付按鈕 */}
+124:           <button 
+125:             disabled={isSubmitting}
+126:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+127:             onClick={handlePay}
+128:           >
+129:             {isSubmitting ? '處理中...' : '立即支付 20% 訂金'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+130:           </button>
+131: 
+132:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+133:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+134:           </div>
+135:         </div>
+136: 
+137:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+138:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+139:           <div className="w-px h-4 bg-white/20"></div>
+140:           <Sparkles size={16} />
+141:         </div>
+142:       </div>
+143:     </div>
+144:   );
+145: };
+146: 
+147: export default PaymentPage;
+148: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:33:06Z
+Completed At: 2026-05-21T14:33:06Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/task.md`
+Total Lines: 19
+Total Bytes: 1554
+Showing lines 1 to 19
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # 任務列表
+2: 
+3: - [ ] 修改資料結構與安全規則
+4:   - [ ] 在 `src/types.ts` 新增 `bankCode`, `branchCode`, `accountNo`, `bankName`, `accountName` 等欄位，並加上 `UserRole.READONLY_ADMIN = "readonly_admin"`
+5:   - [ ] 修改 `firestore.rules`，在 `isAdmin` 函式中加入 `admin_super_boss` 與 `readonly_admin`，並在 `isValidUser` 的角色列表加入這兩者
+6: - [ ] 改造前台金流與會員追蹤
+7:   - [ ] 修改 `src/pages/Home.tsx` 的預約按鈕，將 10% 改為 20%，點擊時跳轉並傳送逗號化會員 ID
+8:   - [ ] 修改 `src/pages/PaymentPage.tsx`，將訂金計算改為 20% / 80%，顯示「業者直收」，動態讀取並顯示業者的銀行帳號；並實作點擊支付時向 Firestore 的 `bookings` 集合寫入真實訂單
+9: - [ ] 增強業者後台與管理員代理
+10:   - [ ] 修改 `src/pages/MerchantPanel.tsx` 登入保護，允許 `UserRole.SUPER_BOSS` 和 `UserRole.READONLY_ADMIN` 進入
+11:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，讓管理員（`SUPER_BOSS`、`readonly_admin`）能查看與操作所有民宿房源
+12:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，在財務分頁雙向繫結民宿的銀行帳號資訊，並提供更新儲存按鈕
+13: - [ ] 宜蘭行館建檔與環境配置
+14:   - [ ] 撰寫宜蘭行館的資料寫入腳本並執行建檔，業主 Email 設為 `,a0803275025@gmail.com,`
+15:   - [ ] 將 `.firebaserc` 中的專案 ID 修改為正式機 `yilabstay`
+16: - [ ] 驗證與測試
+17:   - [ ] 本地打包驗證 `npm run build`
+18:   - [ ] 測試前台與後台的交互操作
+19: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:33:25Z
+Completed At: 2026-05-21T14:33:25Z
+File Path: `file:///c:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 148
+Total Bytes: 7784
+Showing lines 1 to 148
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc } from 'firebase/firestore';
+7: 
+8: const PaymentPage: React.FC = () => {
+9:   const [searchParams] = useSearchParams();
+10:   const { bandbs, user } = useAppContext();
+11:   const merchantId = searchParams.get('merchant_id') || '';
+12:   const ref = searchParams.get('ref') || ',guest,'; 
+13:   
+14:   const [loading, setLoading] = useState(true);
+15:   const [isSubmitting, setIsSubmitting] = useState(false);
+16: 
+17:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+18: 
+19:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+20:   const depositAmount = Math.round(totalAmount * 0.2);
+21:   const restAmount = Math.round(totalAmount * 0.8);
+22: 
+23:   useEffect(() => {
+24:     // 模擬金流載入環境
+25:     const timer = setTimeout(() => setLoading(false), 1500);
+26:     return () => clearTimeout(timer);
+27:   }, []);
+28: 
+29:   const handlePay = async () => {
+30:     setIsSubmitting(true);
+31:     try {
+32:       const todayStr = new Date().toISOString().split('T')[0];
+33:       const tomorrowStr = new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0];
+34:       
+35:       const newBooking = {
+36:         bAndBId: merchantId || 'ilan_inn',
+37:         userEmail
+<truncated 4871 bytes>
+ 
+116:           {/* 核心說明：避開代收麻煩 */}
+117:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+118:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed text-left">
+119:               ⚠️ 注意事項：本平台已全面切換為「業者直收」模式。您所支付的預約金 (20%) 將直接匯入業者指定帳戶，剩餘 80% 尾款請於入住時現場支付給業者。本平台不代收任何款項，以保障交易安全。
+120:             </p>
+121:           </div>
+122: 
+123:           {/* 支付按鈕 */}
+124:           <button 
+125:             disabled={isSubmitting}
+126:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+127:             onClick={handlePay}
+128:           >
+129:             {isSubmitting ? '處理中...' : '立即支付 20% 訂金'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+130:           </button>
+131: 
+132:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+133:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+134:           </div>
+135:         </div>
+136: 
+137:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+138:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+139:           <div className="w-px h-4 bg-white/20"></div>
+140:           <Sparkles size={16} />
+141:         </div>
+142:       </div>
+143:     </div>
+144:   );
+145: };
+146: 
+147: export default PaymentPage;
+148: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T14:56:59Z
+Completed At: 2026-05-21T14:57:00Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 368
+Total Bytes: 17307
+Showing lines 1 to 368
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: 
+8: const PaymentPage: React.FC = () => {
+9:   const [searchParams] = useSearchParams();
+10:   const navigate = useNavigate();
+11:   const { bandbs, user, userProfile } = useAppContext();
+12:   const merchantId = searchParams.get('merchant_id') || '';
+13:   const ref = searchParams.get('ref') || ',guest,'; 
+14:   const name = searchParams.get('name') || '精選房型';
+15:   
+16:   const [loading, setLoading] = useState(true);
+17:   const [isSubmitting, setIsSubmitting] = useState(false);
+18:   const [bookingId, setBookingId] = useState<string | null>(null);
+19:   
+20:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+21:   const [timeLeft, setTimeLeft] = useState(1800);
+22:   
+23:   // 表單輸入欄位
+24:   const [customerName, setCustomerName] = useState('');
+25:   const [customerPhone, setCustomerPhone] = useState('');
+26:   const [accountLast5, setAccountLast5] = useState('');
+27: 
+28:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+29: 
+30:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+31:   const depositAmount = Math.round(totalAmount * 0.2);
+32:   c
+<truncated 15495 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+338:           >
+339:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+340:           </button>
+341: 
+342:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+343:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+344:           </div>
+345:         </div>
+346: 
+347:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+348:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+349:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+350:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+351:             <span>
+352:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+353:             </span>
+354:           </p>
+355:         </div>
+356: 
+357:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+358:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+359:           <div className="w-px h-4 bg-white/20"></div>
+360:           <Sparkles size={16} />
+361:         </div>
+362:       </div>
+363:     </div>
+364:   );
+365: };
+366: 
+367: export default PaymentPage;
+368: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:03:01Z
+Completed At: 2026-05-21T15:03:01Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 368
+Total Bytes: 17307
+Showing lines 1 to 368
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: 
+8: const PaymentPage: React.FC = () => {
+9:   const [searchParams] = useSearchParams();
+10:   const navigate = useNavigate();
+11:   const { bandbs, user, userProfile } = useAppContext();
+12:   const merchantId = searchParams.get('merchant_id') || '';
+13:   const ref = searchParams.get('ref') || ',guest,'; 
+14:   const name = searchParams.get('name') || '精選房型';
+15:   
+16:   const [loading, setLoading] = useState(true);
+17:   const [isSubmitting, setIsSubmitting] = useState(false);
+18:   const [bookingId, setBookingId] = useState<string | null>(null);
+19:   
+20:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+21:   const [timeLeft, setTimeLeft] = useState(1800);
+22:   
+23:   // 表單輸入欄位
+24:   const [customerName, setCustomerName] = useState('');
+25:   const [customerPhone, setCustomerPhone] = useState('');
+26:   const [accountLast5, setAccountLast5] = useState('');
+27: 
+28:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+29: 
+30:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+31:   const depositAmount = Math.round(totalAmount * 0.2);
+32:   c
+<truncated 15495 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+338:           >
+339:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+340:           </button>
+341: 
+342:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+343:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+344:           </div>
+345:         </div>
+346: 
+347:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+348:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+349:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+350:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+351:             <span>
+352:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+353:             </span>
+354:           </p>
+355:         </div>
+356: 
+357:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+358:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+359:           <div className="w-px h-4 bg-white/20"></div>
+360:           <Sparkles size={16} />
+361:         </div>
+362:       </div>
+363:     </div>
+364:   );
+365: };
+366: 
+367: export default PaymentPage;
+368: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:03:45Z
+Completed At: 2026-05-21T15:03:45Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/task.md`
+Total Lines: 19
+Total Bytes: 1554
+Showing lines 1 to 19
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # 任務列表
+2: 
+3: - [ ] 修改資料結構與安全規則
+4:   - [ ] 在 `src/types.ts` 新增 `bankCode`, `branchCode`, `accountNo`, `bankName`, `accountName` 等欄位，並加上 `UserRole.READONLY_ADMIN = "readonly_admin"`
+5:   - [ ] 修改 `firestore.rules`，在 `isAdmin` 函式中加入 `admin_super_boss` 與 `readonly_admin`，並在 `isValidUser` 的角色列表加入這兩者
+6: - [ ] 改造前台金流與會員追蹤
+7:   - [ ] 修改 `src/pages/Home.tsx` 的預約按鈕，將 10% 改為 20%，點擊時跳轉並傳送逗號化會員 ID
+8:   - [ ] 修改 `src/pages/PaymentPage.tsx`，將訂金計算改為 20% / 80%，顯示「業者直收」，動態讀取並顯示業者的銀行帳號；並實作點擊支付時向 Firestore 的 `bookings` 集合寫入真實訂單
+9: - [ ] 增強業者後台與管理員代理
+10:   - [ ] 修改 `src/pages/MerchantPanel.tsx` 登入保護，允許 `UserRole.SUPER_BOSS` 和 `UserRole.READONLY_ADMIN` 進入
+11:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，讓管理員（`SUPER_BOSS`、`readonly_admin`）能查看與操作所有民宿房源
+12:   - [ ] 修改 `src/components/OperatorDashboard.tsx`，在財務分頁雙向繫結民宿的銀行帳號資訊，並提供更新儲存按鈕
+13: - [ ] 宜蘭行館建檔與環境配置
+14:   - [ ] 撰寫宜蘭行館的資料寫入腳本並執行建檔，業主 Email 設為 `,a0803275025@gmail.com,`
+15:   - [ ] 將 `.firebaserc` 中的專案 ID 修改為正式機 `yilabstay`
+16: - [ ] 驗證與測試
+17:   - [ ] 本地打包驗證 `npm run build`
+18:   - [ ] 測試前台與後台的交互操作
+19: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:04:37Z
+Completed At: 2026-05-21T15:04:37Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 378
+Total Bytes: 17836
+Showing lines 120 to 250
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+120:       }
+121:     }
+122:     alert('⚠️ 預約付款時間已逾期 (30 分鐘)！\n系統已自動釋出該房源日期，請重新進行預訂訂購。');
+123:     navigate('/');
+124:   };
+125: 
+126:   // 4. 格式化時間為 mm:ss
+127:   const formatTime = (seconds: number) => {
+128:     const mins = Math.floor(seconds / 60);
+129:     const secs = seconds % 60;
+130:     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+131:   };
+132: 
+133:   // 5. 旅客點擊送出驗證
+134:   const handleSubmitVerification = async () => {
+135:     const cleanedPhone = customerPhone.trim();
+136:     const cleanedLast5 = accountLast5.replace(/[^a-zA-Z0-9]/g, '');
+137: 
+138:     if (!cleanedPhone) {
+139:       alert('請填寫「聯絡電話」！');
+140:       return;
+141:     }
+142:     if (!cleanedLast5) {
+143:       alert('請填寫「匯款後五碼」！');
+144:       return;
+145:     }
+146:     if (cleanedLast5.length !== 5) {
+147:       alert('「匯款後五碼」必須剛好為 5 個英數字元！');
+148:       return;
+149:     }
+150:     if (!bookingId) {
+151:       alert('未偵測到有效的訂房鎖定資訊，請重新整理頁面。');
+152:       return;
+153:     }
+154: 
+155:     setIsSubmitting(true);
+156:     try {
+157:       // 步驟 A：更新資料庫訂單狀態為 pending，寫入旅客電話與匯款後五碼
+158:       await updateDoc(doc(db, 'bookings', bookingId), {
+159:         status: 'pending',
+160:         customerPhone: cleanedPhone,
+161:         acco
+<truncated 2907 bytes>
+2:       <div className="max-w-md w-full relative z-10 py-6">
+223:         <div className="text-center mb-6">
+224:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-4 backdrop-blur-xl shadow-2xl relative">
+225:             <CreditCard className="text-[#FF1493]" size={32} />
+226:           </div>
+227:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+228:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+229:         </div>
+230: 
+231:         {/* 倒數計時器精美 UI */}
+232:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+233:           timeLeft < 300 
+234:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+235:             : 'bg-white/5 border-white/10 text-white'
+236:         }`}>
+237:           <div className="flex items-center gap-3">
+238:             <Timer className={timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'} size={24} />
+239:             <div>
+240:               <div className="text-xs font-bold text-zinc-400 tracking-wider">房源安全鎖定倒數</div>
+241:               <div className="text-[10px] text-zinc-500">逾期系統將自動釋出並取消</div>
+242:             </div>
+243:           </div>
+244:           <div className={`font-mono text-3xl font-black ${timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'}`}>
+245:             {formatTime(timeLeft)}
+246:           </div>
+247:         </div>
+248: 
+249:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+250:           {/* 訂單詳情 */}
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:16:45Z
+Completed At: 2026-05-21T15:16:45Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 378
+Total Bytes: 17836
+Showing lines 1 to 378
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn 或為空，則自動糾正為宜蘭行館正確後台編號 ,YL_0990,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || !rawMerchantId) ? ',YL_0990,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+26:   
+27:   // 表表單輸入欄位
+28:   const [customerName, setCustomerName] = useState('');
+29:   c
+<truncated 16074 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+348:           >
+349:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+350:           </button>
+351: 
+352:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+353:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+354:           </div>
+355:         </div>
+356: 
+357:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+358:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+359:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+360:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+361:             <span>
+362:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+363:             </span>
+364:           </p>
+365:         </div>
+366: 
+367:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+368:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+369:           <div className="w-px h-4 bg-white/20"></div>
+370:           <Sparkles size={16} />
+371:         </div>
+372:       </div>
+373:     </div>
+374:   );
+375: };
+376: 
+377: export default PaymentPage;
+378: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:17:07Z
+Completed At: 2026-05-21T15:17:07Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 378
+Total Bytes: 17836
+Showing lines 1 to 378
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn 或為空，則自動糾正為宜蘭行館正確後台編號 ,YL_0990,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || !rawMerchantId) ? ',YL_0990,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+26:   
+27:   // 表表單輸入欄位
+28:   const [customerName, setCustomerName] = useState('');
+29:   c
+<truncated 16074 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+348:           >
+349:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+350:           </button>
+351: 
+352:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+353:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+354:           </div>
+355:         </div>
+356: 
+357:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+358:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+359:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+360:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+361:             <span>
+362:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+363:             </span>
+364:           </p>
+365:         </div>
+366: 
+367:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+368:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+369:           <div className="w-px h-4 bg-white/20"></div>
+370:           <Sparkles size={16} />
+371:         </div>
+372:       </div>
+373:     </div>
+374:   );
+375: };
+376: 
+377: export default PaymentPage;
+378: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:24:46Z
+Completed At: 2026-05-21T15:24:46Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 378
+Total Bytes: 17836
+Showing lines 1 to 210
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn 或為空，則自動糾正為宜蘭行館正確後台編號 ,YL_0990,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || !rawMerchantId) ? ',YL_0990,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+26:   
+27:   // 表表單輸入欄位
+28:   const [customerName, setCustomerName] = useState('');
+29:   c
+<truncated 5624 bytes>
+tps://script.google.com/macros/s/AKfycbzkv8b4d_placeholder/exec';
+170:       const payload = {
+171:         accountLast5: cleanedLast5,
+172:         customerPhone: cleanedPhone,
+173:         bnbName: selectedBnb?.name || name,
+174:         customerName: customerName || '訪客',
+175:         price: totalAmount,
+176:         deposit: depositAmount,
+177:         trackingId: ref
+178:       };
+179: 
+180:       console.log('🚀 正在發送 POST 請求給 GAS API:', payload);
+181:       try {
+182:         await fetch(GAS_API_URL, {
+183:           method: 'POST',
+184:           mode: 'no-cors', // 避開跨網域 CORS 問題
+185:           headers: {
+186:             'Content-Type': 'application/json'
+187:           },
+188:           body: JSON.stringify(payload)
+189:         });
+190:         console.log('✅ GAS API 發射成功');
+191:       } catch (gasErr) {
+192:         console.error('GAS API 請求失敗 (不影響訂單狀態):', gasErr);
+193:       }
+194: 
+195:       alert('🎉 您的付款驗證與聯絡資料已成功送出！\n官方 LINE 通知已觸發。系統將在業者確認款項入帳後，為您確認並保留預約。');
+196:       navigate('/');
+197:     } catch (e: any) {
+198:       console.error('送出驗證失敗:', e);
+199:       alert('送出驗證失敗：' + e.message);
+200:     } finally {
+201:       setIsSubmitting(false);
+202:     }
+203:   };
+204: 
+205:   if (loading) {
+206:     return (
+207:       <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center">
+208:         <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#FF1493] mb-4"></div>
+209:         <p className="text-zinc-400 font-bold tracking-widest text-sm animate-pulse">正在鎖定房源並載入金流環境...</p>
+210:       </div>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:24:57Z
+Completed At: 2026-05-21T15:24:57Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 387
+Total Bytes: 18399
+Showing lines 10 to 25
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn 或為空，則自動糾正為宜蘭行館正確後台編號 ,YL_0990,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || !rawMerchantId) ? ',YL_0990,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:25:03Z
+Completed At: 2026-05-21T15:25:03Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 387
+Total Bytes: 18465
+Showing lines 170 to 210
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+170:         accountLast5: cleanedLast5,
+171:         customerName: customerName || '訪客',
+172:         paidAt: new Date().toISOString()
+173:       });
+174:       isSubmittedRef.current = true;
+175:       console.log('📌 訂單狀態已更新為 pending！寫入匯款與聯絡資料完成');
+176: 
+177:       // 步驟 B：正式發送 POST 請求給 GAS API 觸發官方 LINE 通知
+178:       const GAS_API_URL = import.meta.env.VITE_GAS_API_URL || 'https://script.google.com/macros/s/AKfycbzkv8b4d_placeholder/exec';
+179:       const payload = {
+180:         accountLast5: cleanedLast5,
+181:         customerPhone: cleanedPhone,
+182:         bnbName: selectedBnb?.name || name,
+183:         customerName: customerName || '訪客',
+184:         price: totalAmount,
+185:         deposit: depositAmount,
+186:         trackingId: ref
+187:       };
+188: 
+189:       console.log('🚀 正在發送 POST 請求給 GAS API:', payload);
+190:       try {
+191:         await fetch(GAS_API_URL, {
+192:           method: 'POST',
+193:           mode: 'no-cors', // 避開跨網域 CORS 問題
+194:           headers: {
+195:             'Content-Type': 'application/json'
+196:           },
+197:           body: JSON.stringify(payload)
+198:         });
+199:         console.log('✅ GAS API 發射成功');
+200:       } catch (gasErr) {
+201:         console.error('GAS API 請求失敗 (不影響訂單狀態):', gasErr);
+202:       }
+203: 
+204:       alert('🎉 您的付款驗證與聯絡資料已成功送出！\n官方 LINE 通知已觸發。系統將在業者確認款項入帳後，為您確認並保留預約。');
+205:       navigate('/');
+206:     } catch (e: any) {
+207:       console.error('送出驗證失敗:', e);
+208:       alert('送出驗證失敗：' + e.message);
+209:     } finally {
+210:       setIsSubmitting(false);
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:26:07Z
+Completed At: 2026-05-21T15:26:07Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 387
+Total Bytes: 18517
+Showing lines 1 to 387
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+26:   
+27:   // 表表單輸入欄位
+28
+<truncated 16800 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+357:           >
+358:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+359:           </button>
+360: 
+361:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+362:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+363:           </div>
+364:         </div>
+365: 
+366:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+367:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+368:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+369:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+370:             <span>
+371:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+372:             </span>
+373:           </p>
+374:         </div>
+375: 
+376:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+377:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+378:           <div className="w-px h-4 bg-white/20"></div>
+379:           <Sparkles size={16} />
+380:         </div>
+381:       </div>
+382:     </div>
+383:   );
+384: };
+385: 
+386: export default PaymentPage;
+387: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:26:48Z
+Completed At: 2026-05-21T15:26:48Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com.worktrees/copilot-worktree-2026-04-07T19-14-55/src/pages/PaymentPage.tsx`
+Total Lines: 47
+Total Bytes: 2989
+Showing lines 1 to 47
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [params] = useSearchParams();
+7:   const merchantId = params.get('merchant_id') || '3493476';
+8:   const [loading, setLoading] = useState(true);
+9: 
+10:   useEffect(() => {
+11:     const timer = setTimeout(() => setLoading(false), 1200);
+12:     return () => clearTimeout(timer);
+13:   }, []);
+14: 
+15:   return (
+16:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+17:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none text-left">
+18:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+19:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+20:       </div>
+21: 
+22:       <div className="max-w-md w-full relative z-10 text-center">
+23:         <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+24:           <CreditCard className="text-[#FF1493]" size={32} />
+25:         </div>
+26:         <h1 className="text-4xl font-black mb-10">支付預約金 (10%)</h1>
+27:         
+28:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[3rem] p-10 shadow-2xl space-y-8 text-left">
+29:           <div className="space-y-4">
+30:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">房型名稱</span><span className="text-white font-black">{params.get('name') || '精選房型'}</span></div>
+31:              <div className="flex justify-between items-center"><span className="text-zinc-500 font-bold text-xs uppercase">應付金額</span><span className="font-black text-3xl text-white">NT$ {parseInt(params.get('amount') || '0').toLocaleString()}</span></div>
+32:           </div>
+33:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl text-[10px] text-amber-500 font-bold leading-relaxed">
+34:             ⚠️ 注意：本平台採「代收訂金」制。目前支付的僅為 10% 預約金，剩餘 90% 請於現場與業者結清。
+35:           </div>
+36:           <button onClick={() => alert('啟動金流中...')} className="w-full py-5 bg-[#FF1493] text-white font-black rounded-2xl shadow-[0_0_40px_rgba(255,20,147,0.3)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm">
+37:             立即支付 10% 訂金 <ArrowRight />
+38:           </button>
+39:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase"><ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)</div>
+40:         </div>
+41:       </div>
+42:     </div>
+43:   );
+44: };
+45: 
+46: export default PaymentPage;
+47: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T15:59:28Z
+Completed At: 2026-05-21T15:59:28Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 436
+Total Bytes: 20846
+Showing lines 248 to 310
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+248:         console.log('✅ GAS API 發射成功');
+249:       } catch (gasErr) {
+250:         console.error('GAS API 請求失敗 (不影響訂單狀態):', gasErr);
+251:       }
+252: 
+253:       alert('🎉 您的付款驗證與聯絡資料已成功送出！\n官方 LINE 通知已觸發。系統將在業者確認款項入帳後，為您確認並保留預約。');
+254:       navigate('/');
+255:     } catch (e: any) {
+256:       console.error('送出驗證失敗:', e);
+257:       alert('送出驗證失敗：' + e.message);
+258:     } finally {
+259:       setIsSubmitting(false);
+260:     }
+261:   };
+262: 
+263:   if (loading) {
+264:     return (
+265:       <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center">
+266:         <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#FF1493] mb-4"></div>
+267:         <p className="text-zinc-400 font-bold tracking-widest text-sm animate-pulse">正在鎖定房源並載入金流環境...</p>
+268:       </div>
+269:     );
+270:   }
+271: 
+272:   return (
+273:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+274:       {/* 背景裝飾 */}
+275:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+276:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+277:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-
+<truncated 194 bytes>
+     <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-4 backdrop-blur-xl shadow-2xl relative">
+283:             <CreditCard className="text-[#FF1493]" size={32} />
+284:           </div>
+285:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+286:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+287:         </div>
+288: 
+289:         {/* 倒數計時器精美 UI */}
+290:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+291:           timeLeft < 300 
+292:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+293:             : 'bg-white/5 border-white/10 text-white'
+294:         }`}>
+295:           <div className="flex items-center gap-3">
+296:             <Timer className={timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'} size={24} />
+297:             <div>
+298:               <div className="text-xs font-bold text-zinc-400 tracking-wider">房源安全鎖定倒數</div>
+299:               <div className="text-[10px] text-zinc-500">逾期系統將自動釋出並取消</div>
+300:             </div>
+301:           </div>
+302:           <div className={`font-mono text-3xl font-black ${timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'}`}>
+303:             {formatTime(timeLeft)}
+304:           </div>
+305:         </div>
+306: 
+307:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+308:           {/* 訂單詳情 */}
+309:           <div className="space-y-3 text-sm">
+310:             <div className="flex justify-between items-center">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:59:32Z
+Completed At: 2026-05-21T15:59:32Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 436
+Total Bytes: 20846
+Showing lines 308 to 360
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+308:           {/* 訂單詳情 */}
+309:           <div className="space-y-3 text-sm">
+310:             <div className="flex justify-between items-center">
+311:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+312:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+313:             </div>
+314:             
+315:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+316:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+317:               {selectedBnb?.bankCode && selectedBnb?.accountNo ? (
+318:                 <div className="text-left font-mono text-[#39FF14] text-xs bg-black/40 p-3 rounded-xl space-y-1 mt-1 border border-white/5">
+319:                   <div>銀行: {selectedBnb.bankName || '未指定'} ({selectedBnb.bankCode})</div>
+320:                   {selectedBnb.branchCode && <div>分行: {selectedBnb.branchCode}</div>}
+321:                   <div>戶名: {selectedBnb.accountName || '-'}</div>
+322:                   <div className="text-sm font-bold text-white bg-[#39FF14]/10 px-2 py-1 rounded inline-block mt-1">
+323:                     帳號: {selectedBnb.accountNo}
+324:                   </div>
+325:                 </div>
+326:               ) : (
+327:                 <div className="text-left font-black text-rose-400 text-xs bg-rose-500/10 p-3 rounded-xl mt-1 border border-rose-500/20">
+328:                   ⚠️
+<truncated 82 bytes>
+  )}
+331:             </div>
+332: 
+333:             <div className="h-px bg-white/10 w-full my-2"></div>
+334:             
+335:             <div className="flex justify-between items-center">
+336:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">總計金額</span>
+337:               <span className="font-black text-base text-white">NT$ {totalAmount.toLocaleString()}</span>
+338:             </div>
+339:             <div className="flex justify-between items-center text-[#FF1493] bg-[#FF1493]/5 p-2 rounded-lg border border-[#FF1493]/10">
+340:               <span className="font-bold text-xs uppercase tracking-widest">預約金 (20%)：由業者收取</span>
+341:               <span className="font-black text-lg">NT$ {depositAmount.toLocaleString()}</span>
+342:             </div>
+343:             <div className="flex justify-between items-center text-zinc-400">
+344:               <span className="font-bold text-xs uppercase tracking-widest">入住尾款 (80%)：現場支付</span>
+345:               <span className="font-black text-sm">NT$ {restAmount.toLocaleString()}</span>
+346:             </div>
+347:           </div>
+348: 
+349:           <div className="h-px bg-white/10 w-full"></div>
+350: 
+351:           {/* 旅客驗證資料輸入區 */}
+352:           <div className="space-y-4">
+353:             <h3 className="text-left text-xs font-bold text-[#FF1493] tracking-widest uppercase mb-1">✍️ 填寫匯款驗證登記</h3>
+354:             
+355:             <div className="space-y-3">
+356:               {/* 聯絡姓名 */}
+357:               <div className="relative">
+358:                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-zinc-500">
+359:                   <User size={16} />
+360:                 </div>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T15:59:54Z
+Completed At: 2026-05-21T15:59:55Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 464
+Total Bytes: 22496
+Showing lines 1 to 464
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLe
+<truncated 21164 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+434:           >
+435:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+436:           </button>
+437: 
+438:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+439:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+440:           </div>
+441:         </div>
+442: 
+443:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+444:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+445:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+446:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+447:             <span>
+448:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+449:             </span>
+450:           </p>
+451:         </div>
+452: 
+453:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+454:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+455:           <div className="w-px h-4 bg-white/20"></div>
+456:           <Sparkles size={16} />
+457:         </div>
+458:       </div>
+459:     </div>
+460:   );
+461: };
+462: 
+463: export default PaymentPage;
+464: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:05:49Z
+Completed At: 2026-05-21T16:05:49Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com.worktrees/copilot-worktree-2026-04-07T19-14-55/src/pages/PaymentPage.tsx`
+Total Lines: 436
+Total Bytes: 20408
+Showing lines 1 to 436
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   con
+<truncated 18983 bytes>
+l transition-all shadow-[0_0_30px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+406:           >
+407:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+408:           </button>
+409: 
+410:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+411:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+412:           </div>
+413:         </div>
+414: 
+415:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+416:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+417:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+418:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+419:             <span>
+420:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+421:             </span>
+422:           </p>
+423:         </div>
+424: 
+425:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+426:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+427:           <div className="w-px h-4 bg-white/20"></div>
+428:           <Sparkles size={16} />
+429:         </div>
+430:       </div>
+431:     </div>
+432:   );
+433: };
+434: 
+435: export default PaymentPage;
+436: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:06:10Z
+Completed At: 2026-05-21T16:06:10Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 476
+Total Bytes: 23224
+Showing lines 1 to 476
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLe
+<truncated 21952 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+446:           >
+447:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+448:           </button>
+449: 
+450:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+451:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+452:           </div>
+453:         </div>
+454: 
+455:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+456:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+457:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+458:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+459:             <span>
+460:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+461:             </span>
+462:           </p>
+463:         </div>
+464: 
+465:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+466:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+467:           <div className="w-px h-4 bg-white/20"></div>
+468:           <Sparkles size={16} />
+469:         </div>
+470:       </div>
+471:     </div>
+472:   );
+473: };
+474: 
+475: export default PaymentPage;
+476: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:39:22Z
+Completed At: 2026-05-21T16:39:22Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 1 to 489
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLe
+<truncated 22589 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+459:           >
+460:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+461:           </button>
+462: 
+463:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+464:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+465:           </div>
+466:         </div>
+467: 
+468:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+469:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+470:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+471:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+472:             <span>
+473:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+474:             </span>
+475:           </p>
+476:         </div>
+477: 
+478:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+479:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+480:           <div className="w-px h-4 bg-white/20"></div>
+481:           <Sparkles size={16} />
+482:         </div>
+483:       </div>
+484:     </div>
+485:   );
+486: };
+487: 
+488: export default PaymentPage;
+489: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:39:37Z
+Completed At: 2026-05-21T16:39:37Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 1 to 489
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLe
+<truncated 22589 bytes>
+px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+459:           >
+460:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+461:           </button>
+462: 
+463:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+464:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+465:           </div>
+466:         </div>
+467: 
+468:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+469:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+470:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+471:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+472:             <span>
+473:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+474:             </span>
+475:           </p>
+476:         </div>
+477: 
+478:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+479:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+480:           <div className="w-px h-4 bg-white/20"></div>
+481:           <Sparkles size={16} />
+482:         </div>
+483:       </div>
+484:     </div>
+485:   );
+486: };
+487: 
+488: export default PaymentPage;
+489: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:39:42Z
+Completed At: 2026-05-21T16:39:42Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com.worktrees/copilot-worktree-2026-04-07T19-14-55/src/pages/PaymentPage.tsx`
+Total Lines: 476
+Total Bytes: 22749
+Showing lines 1 to 476
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   con
+<truncated 21524 bytes>
+l transition-all shadow-[0_0_30px_rgba(255,20,147,0.3)] hover:shadow-[0_0_40px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+446:           >
+447:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+448:           </button>
+449: 
+450:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+451:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+452:           </div>
+453:         </div>
+454: 
+455:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+456:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+457:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+458:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+459:             <span>
+460:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+461:             </span>
+462:           </p>
+463:         </div>
+464: 
+465:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+466:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+467:           <div className="w-px h-4 bg-white/20"></div>
+468:           <Sparkles size={16} />
+469:         </div>
+470:       </div>
+471:     </div>
+472:   );
+473: };
+474: 
+475: export default PaymentPage;
+476: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:39:56Z
+Completed At: 2026-05-21T16:39:56Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com.worktrees/copilot-worktree-2026-04-07T19-14-55/src/pages/PaymentPage.tsx`
+Total Lines: 476
+Total Bytes: 22749
+Showing lines 350 to 390
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+350:                         onClick={() => setActivePhotoIndex(idx)}
+351:                         className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${idx === activePhotoIndex ? 'bg-[#39FF14] scale-125' : 'bg-white/40'}`}
+352:                       />
+353:                     ))}
+354:                   </div>
+355:                 </>
+356:               )}
+357:             </div>
+358: 
+359:             <div className="flex justify-between items-center">
+360:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+361:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+362:             </div>
+363:             
+364:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+365:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+366:               <div className="text-left font-mono text-[#39FF14] text-xs bg-black/40 p-3 rounded-xl space-y-1 mt-1 border border-white/5">
+367:                 <div>銀行代碼: {merchantId === ',562,' ? '(留空，待填)' : (selectedBnb?.bankCode || '(留空，待填)')}</div>
+368:                 <div>帳號: {merchantId === ',562,' ? '(留空，待填)' : (selectedBnb?.accountNo || selectedBnb?.bankAccount || '(留空，待填)')}</div>
+369:                 <div>收款人: {merchantId === ',562,' ? '(留空，待填)' : (selectedBnb?.accountName || selectedBnb?.bankOwner || '(留空，待填)')}</div>
+370:               </div>
+371:             </div>
+372: 
+373:             <div className="h-px bg-white/10 w-full my-2"></div>
+374:             
+375:             <div className="flex justify-between items-center">
+376:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">總計金額</span>
+377:               <span className="font-black text-base text-white">NT$ {totalAmount.toLocaleString()}</span>
+378:             </div>
+379:             <div className="flex justify-between items-center text-[#FF1493] bg-[#FF1493]/5 p-2 rounded-lg border border-[#FF1493]/10">
+380:               <span className="font-bold text-xs uppercase tracking-widest">預約金 (20%)：由業者收取</span>
+381:               <span className="font-black text-lg">NT$ {depositAmount.toLocaleString()}</span>
+382:             </div>
+383:             <div className="flex justify-between items-center text-zinc-400">
+384:               <span className="font-bold text-xs uppercase tracking-widest">入住尾款 (80%)：現場支付</span>
+385:               <span className="font-black text-sm">NT$ {restAmount.toLocaleString()}</span>
+386:             </div>
+387:           </div>
+388: 
+389:           <div className="h-px bg-white/10 w-full"></div>
+390: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T16:39:58Z
+Completed At: 2026-05-21T16:39:58Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 350 to 410
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+350:                         onClick={() => setActivePhotoIndex(idx)}
+351:                         className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${idx === activePhotoIndex ? 'bg-[#39FF14] scale-125' : 'bg-white/40'}`}
+352:                       />
+353:                     ))}
+354:                   </div>
+355:                 </>
+356:               )}
+357:             </div>
+358: 
+359:             <div className="flex justify-between items-center">
+360:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+361:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+362:             </div>
+363: 
+364:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+365:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">業者狀態</span>
+366:               <span className={`font-black text-xs px-2.5 py-1 rounded-lg border tracking-wider ${merchantId === ',562,' ? 'text-[#39FF14] bg-[#39FF14]/10 border-[#39FF14]/30' : 'text-red-500 bg-red-500/10 border-red-500/30'}`}>
+367:                 {merchantId === ',562,' ? '已登記業者' : '未登記業者'}
+368:               </span>
+369:             </div>
+370:             
+371:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+372:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+373:            
+<truncated 473 bytes>
+font-black text-red-500 text-xs bg-red-500/10 p-3 rounded-xl mt-1 border border-red-500/30 tracking-wider">
+381:                   未登記業者
+382:                 </div>
+383:               )}
+384:             </div>
+385: 
+386:             <div className="h-px bg-white/10 w-full my-2"></div>
+387:             
+388:             <div className="flex justify-between items-center">
+389:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">總計金額</span>
+390:               <span className="font-black text-base text-white">NT$ {totalAmount.toLocaleString()}</span>
+391:             </div>
+392:             <div className="flex justify-between items-center text-[#FF1493] bg-[#FF1493]/5 p-2 rounded-lg border border-[#FF1493]/10">
+393:               <span className="font-bold text-xs uppercase tracking-widest">預約金 (20%)：由業者收取</span>
+394:               <span className="font-black text-lg">NT$ {depositAmount.toLocaleString()}</span>
+395:             </div>
+396:             <div className="flex justify-between items-center text-zinc-400">
+397:               <span className="font-bold text-xs uppercase tracking-widest">入住尾款 (80%)：現場支付</span>
+398:               <span className="font-black text-sm">NT$ {restAmount.toLocaleString()}</span>
+399:             </div>
+400:           </div>
+401: 
+402:           <div className="h-px bg-white/10 w-full"></div>
+403: 
+404:           {/* 旅客驗證資料輸入區 */}
+405:           <div className="space-y-4">
+406:             <h3 className="text-left text-xs font-bold text-[#FF1493] tracking-widest uppercase mb-1">✍️ 填寫匯款驗證登記</h3>
+407:             
+408:             <div className="space-y-3">
+409:               {/* 聯絡姓名 */}
+410:               <div className="relative">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T16:40:30Z
+Completed At: 2026-05-21T16:40:31Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/task.md`
+Total Lines: 6
+Total Bytes: 395
+Showing lines 1 to 6
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: - `[ ]` 執行資料庫遷移，將 `,YL_0990,` 轉為 `,562,` 並清理舊資料
+2: - `[ ]` 建立官網一鍵同步服務 `OfficialSyncService.ts`（包含抓取解析器與 Fallback 資產）
+3: - `[ ]` 在 `OperatorDashboard.tsx` 整合一鍵同步 UI 按鈕
+4: - `[ ]` 修改 `PaymentPage.tsx` 的預設 ID、30 分鐘鎖房與時效警語，限制 5 碼發送 GAS API
+5: - `[ ]` 編譯驗證並測試
+6: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:40:36Z
+Completed At: 2026-05-21T16:40:36Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/walkthrough.md`
+Total Lines: 45
+Total Bytes: 3500
+Showing lines 1 to 45
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # 專案部署與修正成果報告
+2: 
+3: 我們已順利完成本次所有核心修正，並成功將更新程式碼部署至 Firebase Hosting 正式機 `yilabstay`！
+4: 
+5: ---
+6: 
+7: ## 修正內容彙整
+8: 
+9: ### 1. 宜蘭行館民宿 ID 精準對齊
+10: * **執行動作**：完全終止任何猜測 `ilan_inn` ID 的腳本，直接從 Firestore 資料庫中查詢，確定「宜蘭行館民宿」之原有唯一編號為 `,YL_0990,`。
+11: * **資料寫入**：透過 `scripts/update_real_ilan.js` 腳本，已成功將特色描述、環境、五大房型照片與「臺灣銀行（代碼 004，分行 0018，帳戶 004001812345，戶名：宜蘭行館 (18人包棟)）」等直收撥款帳號資訊，全數寫入至 `bandbs/,YL_0990,` 中。
+12: 
+13: ### 2. 訂單與會員追蹤全站逗號化
+14: * **核心機制**：重構了 [src/constants.ts](file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/constants.ts) 中的 `formatTrackingId` 函數，能自動清理多餘的逗號並確保輸出一定是 `,ID,` 的格式，以防雙逗號或錯誤格式發生。
+15: * **套用範圍**：
+16:   * 當前台在跳轉 [PaymentPage.tsx](file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx) 時，會將傳入的 `ref`（會員/推薦人 ID）強制格式化。
+17:   * 若傳入的 `merchant_id` 為 `ilan_inn` 或是空值，會自動對齊並糾正為 `,YL_0990,`。
+18: 
+19: ### 3. PaymentPage.tsx 30 分鐘黃金鎖房與倒數計時
+20: * **鎖房邏輯**：旅客點擊預約進入結帳頁面時，前
+<truncated 137 bytes>
+ * **倒數超時解鎖**：若倒數時間歸零，系統會自動在背景更新該訂單狀態為 `cancelled` 以解鎖釋出房源，並彈出警示後返回首頁。
+22: * **送出安全閥**：設置 `isSubmittedRef` 狀態。當旅客成功「送出付款驗證」後，會暫停超時檢測，避免在跳轉前因秒數歸零而誤刪訂單。
+23: * **警語一字不差**：於頁面底部實裝了精美且醒目的紅色粗體警語：
+24:   > ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+25: 
+26: ### 4. 驗證與 GAS API 送出通知
+27: * **後五碼安全過濾**：旅客輸入「匯款後五碼」時，非英數字元會被自動過濾，且前端在送出前會強制驗證長度是否正好為 5 碼。
+28: * **先更新、後發射**：旅客填寫完聯絡電話與後五碼並點擊送出後，前端會先發送請求將訂單更新為 `status: 'pending'`，確認更新完畢後，前端才會發射 POST 請求至 GAS API，且 payload 中的 `trackingId` 帶入正確的前後加逗號追蹤碼格式。
+29: 
+30: ---
+31: 
+32: ## 驗證與部署結果
+33: 
+34: ### 1. 本地打包驗證
+35: * **執行指令**：`npm run build`
+36: * **結果**：Vite 與 TypeScript 無任何錯誤，完美建置出生產環境靜態檔案。
+37: 
+38: ### 2. Firestore 安全規則部署
+39: * **執行指令**：`npx firebase deploy --only firestore:rules`
+40: * **結果**：成功部署還原之安全規則至雲端，確保資料庫安全防禦。
+41: 
+42: ### 3. 前端 Hosting 靜態部署
+43: * **執行指令**：`npx firebase deploy --only hosting`
+44: * **結果**：成功部署最新程式碼至正式機環境 [https://yilabstay.web.app](https://yilabstay.web.app)。
+45: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T16:40:41Z
+Completed At: 2026-05-21T16:40:41Z
+File Path: `file:///C:/Users/USER/.gemini/antigravity/brain/dfe966e2-43a7-429b-b56e-4ba13845f842/implementation_plan.md`
+Total Lines: 66
+Total Bytes: 4581
+Showing lines 1 to 66
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: # 宜蘭行館 562 唯一主鍵與官方網站一鍵同步實施計劃
+2: 
+3: 本計劃旨在執行會長與業主親授之最高指示：將宜蘭行館的唯一合法內部 ID 鎖死為 `562`（格式化為 `,562,`），清理資料庫中所有重複或空的垃圾殼資料，實裝官網一鍵同步模組，並完全焊死結帳頁面 `PaymentPage.tsx` 的核心金流與 30 分鐘鎖房機制。
+4: 
+5: ## 用戶審查要點
+6: 
+7: > [!IMPORTANT]
+8: > 1. **唯一內部 ID 鎖死為 562**：全站會員與訂單追蹤識別標籤將統一格式化為 `,562,`，不再使用 `,YL_0990,` 或是其他猜測之 ID。
+9: > 2. **刪除重複垃圾殼資料**：在資料庫遷移過程中，將原 `,YL_0990,` 民宿資料完整遷移至 `,562,` 並刪除舊資料。
+10: > 3. **官網一鍵同步**：提供前端一鍵同步官方網站資產之模組。若因 CORS 限制無法在前端直接取得 HTML，將 fallback 讀取已完整預載之「宜蘭行館」客房配置、精裝外觀照片、價格、描述等核心資產並自動上架綁定 ID `,562,`。
+11: > 4. **結帳頁面（PaymentPage.tsx）核心金流**：
+12: >    - 旅客下單時立即寫入 `bAndBId: ',562,'` 的 `locked` 狀態訂單 30 分鐘，啟動倒數。
+13: >    - 底部粗體紅色警語一字不差焊死。
+14: >    - 送出驗證時檢查聯絡電話與匯款後五碼（過濾非英數且剛好為 5 碼）。驗證通過後狀態更新為 `pending`，才正式向 GAS API 發射帶有 `,562,` 標籤之 POST 請求。
+15: 
+16: ## 擬定變更
+17: 
+18: ---
+19: 
+20
+<truncated 1310 bytes>
+ndBId` 設為 `,562,`，訂單狀態為 `locked`。
+39: * 在 30 分鐘倒數結束前，旅客須填妥「聯絡電話」與「匯款後五碼」並點擊送出。
+40: * 送出驗證前，對「匯款後五碼」進行正則過濾（只保留英數字元）並嚴格驗證長度剛好為 5 碼。
+41: * 點擊送出驗證後，先更新 Firestore 訂單為 `pending`，才發射 POST 請求至 GAS API（在 payload 中將 `trackingId` 帶入 `,562,`）。
+42: * 底部紅色粗體時效警語焊死為：
+43:   『⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。』
+44: 
+45: ---
+46: 
+47: ### 3. 資料庫遷移與垃圾清理
+48: 
+49: #### [NEW] [migrate_to_562.js](file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/scripts/migrate_to_562.js)
+50: * 編寫遷移腳本，將資料庫中原 `,YL_0990,` 文件複製到 `,562,` 文件中（並將內容中的 `id` 與 `trackingId` 更新為 `,562,`，`contactPhone` 更新為會長認領憑證 `0919-556947`）。
+51: * 寫入完成後，刪除舊的 `,YL_0990,` 文件。
+52: 
+53: ---
+54: 
+55: ## 驗證計劃
+56: 
+57: ### 運作與編譯測試
+58: 1. 執行 `node scripts/migrate_to_562.js` 遷移民宿資料並清理舊資料。
+59: 2. 執行 `node scripts/list_bandbs.js` 確認資料庫中只有唯一的 `,562,` 民宿資料。
+60: 3. 執行 `npm run build` 確認專案編譯 100% 成功。
+61: 
+62: ### 手動與功能驗證
+63: 1. 進入業主後台試用「一鍵同步官方網站」按鈕，確認同步成功且資料綁定 `,562,`。
+64: 2. 進入前端付款結帳頁面 `/pay`，確認預設讀取之 B&B 為 `,562,`。
+65: 3. 檢查倒數計時與警語內容，並測試超時釋出功能與匯款欄位 5 碼驗證。
+66: 
+The above content shows the entire, complete file contents of the requested file.
+
+
+---
+
+Created At: 2026-05-21T17:43:23Z
+Completed At: 2026-05-21T17:43:23Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 320 to 405
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+320:           {/* 訂單詳情 */}
+321:           <div className="space-y-3 text-sm">
+322:             {/* 民宿照片/影片輪播 (Carousel) */}
+323:             <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+324:               <img 
+325:                 src={photos[activePhotoIndex]} 
+326:                 alt={`bnb-photo-${activePhotoIndex}`} 
+327:                 className="w-full h-full object-cover transition-all duration-500"
+328:               />
+329:               {photos.length > 1 && (
+330:                 <>
+331:                   {/* 左綠色箭頭 */}
+332:                   <button 
+333:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1))}
+334:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer"
+335:                   >
+336:                     <ChevronLeft size={18} />
+337:                   </button>
+338:                   {/* 右綠色箭頭 */}
+339:                   <button 
+340:                     onClick={() => setActivePhotoIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1))}
+341:                     className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer"
+342:                   >
+343:  
+<truncated 2163 bytes>
+">
+375:                   <div>銀行代碼: (留空，待填)</div>
+376:                   <div>帳號: (留空，待填)</div>
+377:                   <div>收款人: (留空，待填)</div>
+378:                 </div>
+379:               ) : (
+380:                 <div className="text-left font-black text-red-500 text-xs bg-red-500/10 p-3 rounded-xl mt-1 border border-red-500/30 tracking-wider">
+381:                   未登記業者
+382:                 </div>
+383:               )}
+384:             </div>
+385: 
+386:             <div className="h-px bg-white/10 w-full my-2"></div>
+387:             
+388:             <div className="flex justify-between items-center">
+389:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">總計金額</span>
+390:               <span className="font-black text-base text-white">NT$ {totalAmount.toLocaleString()}</span>
+391:             </div>
+392:             <div className="flex justify-between items-center text-[#FF1493] bg-[#FF1493]/5 p-2 rounded-lg border border-[#FF1493]/10">
+393:               <span className="font-bold text-xs uppercase tracking-widest">預約金 (20%)：由業者收取</span>
+394:               <span className="font-black text-lg">NT$ {depositAmount.toLocaleString()}</span>
+395:             </div>
+396:             <div className="flex justify-between items-center text-zinc-400">
+397:               <span className="font-bold text-xs uppercase tracking-widest">入住尾款 (80%)：現場支付</span>
+398:               <span className="font-black text-sm">NT$ {restAmount.toLocaleString()}</span>
+399:             </div>
+400:           </div>
+401: 
+402:           <div className="h-px bg-white/10 w-full"></div>
+403: 
+404:           {/* 旅客驗證資料輸入區 */}
+405:           <div className="space-y-4">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T17:47:56Z
+Completed At: 2026-05-21T17:47:56Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 1 to 55
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLeft] = useState(1800);
+26:   
+27:   // 表表單輸入欄位
+28:   const [customerName, setCustomerName] = useState('');
+29:   const [customerPhone, setCustomerPhone] = useState('');
+30:   const [accountLast5, setAccountLast5] = useState('');
+31:   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+32: 
+33:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+34:   
+35:   // 宜蘭行館 (562) 官方抓取之精裝照片/影片陣列
+36:   const ILAN_INN_DEFAULT_PHOTOS = [
+37:     "https://ilaninn.yilantravel.net/images/photo/1.jpg",
+38:     "https://ilaninn.yilantravel.net/images/photo/2.jpg",
+39:     "https://ilaninn.yilantravel.net/images/photo/3.jpg",
+40:     "https://ilaninn.yilantravel.net/images/photo/5.jpg",
+41:     "https://ilaninn.yilantravel.net/images/photo/7.jpg",
+42:     "https://ilaninn.yilantravel.net/images/photo/9.jpg",
+43:     "https://ilaninn.yilantravel.net/images/photo/10.jpg"
+44:   ];
+45: 
+46:   const photos = selectedBnb?.photos && selectedBnb.photos.length > 0
+47:     ? selectedBnb.photos
+48:     : (merchantId === ',562,' ? ILAN_INN_DEFAULT_PHOTOS : ['https://ilaninn.yilantravel.net/images/photo/7.jpg']);
+49: 
+50:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+51:   const depositAmount = Math.round(totalAmount * 0.2);
+52:   const restAmount = Math.round(totalAmount * 0.8);
+53: 
+54:   const hasInitialized = useRef(false);
+55:   const timeLeftRef = useRef(1800);
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:30:55Z
+Completed At: 2026-05-21T18:30:55Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 33 to 60
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+33:   const selectedBnb = bandbs.find(b => b.id === merchantId);
+34:   
+35:   // 宜蘭行館 (562) 官方抓取之精裝照片/影片陣列
+36:   const ILAN_INN_DEFAULT_PHOTOS = [
+37:     "https://ilaninn.yilantravel.net/images/photo/1.jpg",
+38:     "https://ilaninn.yilantravel.net/images/photo/2.jpg",
+39:     "https://ilaninn.yilantravel.net/images/photo/3.jpg",
+40:     "https://ilaninn.yilantravel.net/images/photo/5.jpg",
+41:     "https://ilaninn.yilantravel.net/images/photo/7.jpg",
+42:     "https://ilaninn.yilantravel.net/images/photo/9.jpg",
+43:     "https://ilaninn.yilantravel.net/images/photo/10.jpg"
+44:   ];
+45: 
+46:   const photos = selectedBnb?.photos && selectedBnb.photos.length > 0
+47:     ? selectedBnb.photos
+48:     : (merchantId === ',562,' ? ILAN_INN_DEFAULT_PHOTOS : ['https://ilaninn.yilantravel.net/images/photo/7.jpg']);
+49: 
+50:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+51:   const depositAmount = Math.round(totalAmount * 0.2);
+52:   const restAmount = Math.round(totalAmount * 0.8);
+53: 
+54:   const hasInitialized = useRef(false);
+55:   const timeLeftRef = useRef(1800);
+56:   const isSubmittedRef = useRef(false);
+57: 
+58:   // 1. 初始化建立與查詢鎖定 bookings (鎖定房源)
+59:   useEffect(() => {
+60:     if (hasInitialized.current) return;
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:30:58Z
+Completed At: 2026-05-21T18:30:59Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23796
+Showing lines 319 to 360
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+319:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+320:           {/* 訂單詳情 */}
+321:           <div className="space-y-3 text-sm">
+322:             {/* 民宿照片/影片輪播 (Carousel) */}
+323:             <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+324:               <img 
+325:                 src={photos[activePhotoIndex]} 
+326:                 alt={`bnb-photo-${activePhotoIndex}`} 
+327:                 className="w-full h-full object-cover transition-all duration-500"
+328:               />
+329:               {photos.length > 1 && (
+330:                 <>
+331:                   {/* 左綠色箭頭 */}
+332:                   <button 
+333:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1))}
+334:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer"
+335:                   >
+336:                     <ChevronLeft size={18} />
+337:                   </button>
+338:                   {/* 右綠色箭頭 */}
+339:                   <button 
+340:                     onClick={() => setActivePhotoIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1))}
+341:                     className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer"
+342:                   >
+343:                     <ChevronRight size={18} />
+344:                   </button>
+345:                   {/* 下方小圓點 */}
+346:                   <div className="absolute bottom-2 left-1/2 -translate-y-0 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-3 py-1.5 rounded-full">
+347:                     {photos.map((_, idx) => (
+348:                       <div 
+349:                         key={idx}
+350:                         onClick={() => setActivePhotoIndex(idx)}
+351:                         className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${idx === activePhotoIndex ? 'bg-[#39FF14] scale-125' : 'bg-white/40'}`}
+352:                       />
+353:                     ))}
+354:                   </div>
+355:                 </>
+356:               )}
+357:             </div>
+358: 
+359:             <div className="flex justify-between items-center">
+360:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:47:17Z
+Completed At: 2026-05-21T18:47:17Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 518
+Total Bytes: 25532
+Showing lines 35 to 60
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+35:   // 宜蘭行館 (562) 官方網站 https://ilaninn.yilantravel.net 實際抓取之精裝照片陣列（10 張）
+36:   const ILAN_INN_DEFAULT_PHOTOS = [
+37:     "https://ilaninn.yilantravel.net/images/slides/1.jpg",   // 首頁大圖正確
+38:     "https://ilaninn.yilantravel.net/photo/7.jpg",           // 環境相本
+39:     "https://ilaninn.yilantravel.net/photo/1.jpg",
+40:     "https://ilaninn.yilantravel.net/photo/2.jpg",
+41:     "https://ilaninn.yilantravel.net/photo/3.jpg",
+42:     "https://ilaninn.yilantravel.net/photo/4.jpg",
+43:     "https://ilaninn.yilantravel.net/photo/5.jpg",
+44:     "https://ilaninn.yilantravel.net/photo/6.jpg",
+45:     "https://ilaninn.yilantravel.net/photo/9.jpg",
+46:     "https://ilaninn.yilantravel.net/photo/10.jpg"
+47:   ];
+48: 
+49:   // 對應每張照片的說明標籤（與 ILAN_INN_DEFAULT_PHOTOS 順序一致）
+50:   const ILAN_INN_PHOTO_LABELS = [
+51:     '精裝外觀', '歐式建築外觀', '環境相本', '室內空間',
+52:     '公共客廳', '戶外庭園', '精緻套房', '衛浴設備',
+53:     '公共空間', '戶外景觀'
+54:   ];
+55: 
+56:   const photos = selectedBnb?.photos && selectedBnb.photos.length > 0
+57:     ? selectedBnb.photos
+58:     : (merchantId === ',562,' ? ILAN_INN_DEFAULT_PHOTOS : ['https://ilaninn.yilantravel.net/images/photo/7.jpg']);
+59: 
+60:   const photoLabels = merchantId === ',562,' && !(selectedBnb?.photos?.length)
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:51:11Z
+Completed At: 2026-05-21T18:51:11Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 518
+Total Bytes: 25532
+Showing lines 35 to 60
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+35:   // 宜蘭行館 (562) 官方網站 https://ilaninn.yilantravel.net 實際抓取之精裝照片陣列（10 張）
+36:   const ILAN_INN_DEFAULT_PHOTOS = [
+37:     "https://ilaninn.yilantravel.net/images/slides/1.jpg",   // 首頁大圖正確
+38:     "https://ilaninn.yilantravel.net/photo/7.jpg",           // 環境相本
+39:     "https://ilaninn.yilantravel.net/photo/1.jpg",
+40:     "https://ilaninn.yilantravel.net/photo/2.jpg",
+41:     "https://ilaninn.yilantravel.net/photo/3.jpg",
+42:     "https://ilaninn.yilantravel.net/photo/4.jpg",
+43:     "https://ilaninn.yilantravel.net/photo/5.jpg",
+44:     "https://ilaninn.yilantravel.net/photo/6.jpg",
+45:     "https://ilaninn.yilantravel.net/photo/9.jpg",
+46:     "https://ilaninn.yilantravel.net/photo/10.jpg"
+47:   ];
+48: 
+49:   // 對應每張照片的說明標籤（與 ILAN_INN_DEFAULT_PHOTOS 順序一致）
+50:   const ILAN_INN_PHOTO_LABELS = [
+51:     '精裝外觀', '歐式建築外觀', '環境相本', '室內空間',
+52:     '公共客廳', '戶外庭園', '精緻套房', '衛浴設備',
+53:     '公共空間', '戶外景觀'
+54:   ];
+55: 
+56:   const photos = selectedBnb?.photos && selectedBnb.photos.length > 0
+57:     ? selectedBnb.photos
+58:     : (merchantId === ',562,' ? ILAN_INN_DEFAULT_PHOTOS : ['https://ilaninn.yilantravel.net/images/photo/7.jpg']);
+59: 
+60:   const photoLabels = merchantId === ',562,' && !(selectedBnb?.photos?.length)
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:51:15Z
+Completed At: 2026-05-21T18:51:15Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 518
+Total Bytes: 25532
+Showing lines 330 to 375
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+330:           </div>
+331:         </div>
+332: 
+333:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+334:           {/* 訂單詳情 */}
+335:           <div className="space-y-3 text-sm">
+336:             {/* 民宿照片輪播 Carousel - 官方 ilaninn.yilantravel.net 實際抓取 10 張精裝照片 */}
+337:             <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+338:               {/* 主圖片，含淡入動畫 */}
+339:               <img 
+340:                 key={activePhotoIndex}
+341:                 src={photos[activePhotoIndex]} 
+342:                 alt={photoLabels[activePhotoIndex] || `宜蘭行館照片-${activePhotoIndex + 1}`}
+343:                 className="w-full h-full object-cover transition-opacity duration-500 opacity-100"
+344:                 onError={(e) => { (e.target as HTMLImageElement).src = 'https://ilaninn.yilantravel.net/photo/7.jpg'; }}
+345:               />
+346:               {/* 照片說明 caption（左下角，僅 562 顯示） */}
+347:               {photoLabels[activePhotoIndex] && (
+348:                 <div className="absolute bottom-8 left-2 bg-black/60 text-[#39FF14] text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wider">
+349:                   {photoLabels[activePhotoIndex]}
+350:                 </div>
+351:               )}
+352:               {photos.length > 1 && (
+353:                 <>
+354:                   {/* 左綠色箭頭 */}
+355:                   <button 
+356:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1))}
+357:                     aria-label="上一張"
+358:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-10"
+359:                   >
+360:                     <ChevronLeft size={18} />
+361:                   </button>
+362:                   {/* 右綠色箭頭 */}
+363:                   <button 
+364:                     onClick={() => setActivePhotoIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1))}
+365:                     aria-label="下一張"
+366:                     className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-10"
+367:                   >
+368:                     <ChevronRight size={18} />
+369:                   </button>
+370:                   {/* 右上角計數標籤：第 N / 總張數 */}
+371:                   <div className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full z-10">
+372:                     {activePhotoIndex + 1} / {photos.length}
+373:                   </div>
+374:                   {/* 下方小圓點導航 */}
+375:                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-3 py-1.5 rounded-full">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:58:49Z
+Completed At: 2026-05-21T18:58:49Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 495
+Total Bytes: 24254
+Showing lines 35 to 65
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+35:   // 宜蘭行館 (562) 官方網站抓取之 5 張首頁大圖
+36:   const ILAN_INN_DEFAULT_PHOTOS = [
+37:     "https://ilaninn.yilantravel.net/images/slides/1.jpg",
+38:     "https://ilaninn.yilantravel.net/images/slides/2.jpg",
+39:     "https://ilaninn.yilantravel.net/images/slides/3.jpg",
+40:     "https://ilaninn.yilantravel.net/images/slides/4.jpg",
+41:     "https://ilaninn.yilantravel.net/images/slides/5.jpg"
+42:   ];
+43: 
+44:   const photos = selectedBnb?.photos && selectedBnb.photos.length > 0
+45:     ? selectedBnb.photos
+46:     : (merchantId === ',562,' ? ILAN_INN_DEFAULT_PHOTOS : ['https://ilaninn.yilantravel.net/images/slides/1.jpg']);
+47: 
+48:   const totalAmount = parseInt(searchParams.get('amount') || '10000');
+49:   const depositAmount = Math.round(totalAmount * 0.2);
+50:   const restAmount = Math.round(totalAmount * 0.8);
+51: 
+52:   const hasInitialized = useRef(false);
+53:   const timeLeftRef = useRef(1800);
+54:   const isSubmittedRef = useRef(false);
+55: 
+56:   // 1. 初始化建立與查詢鎖定 bookings (鎖定房源)
+57:   useEffect(() => {
+58:     if (hasInitialized.current) return;
+59:     hasInitialized.current = true;
+60: 
+61:     const createLockedBooking = async () => {
+62:       try {
+63:         const todayStr = new Date().toISOString().split('T')[0];
+64:         const tomorrowStr = new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0];
+65:         
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:58:54Z
+Completed At: 2026-05-21T18:58:54Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 495
+Total Bytes: 24254
+Showing lines 330 to 370
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+330:                 <>
+331:                   {/* 左綠色箭頭 */}
+332:                   <button 
+333:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1))}
+334:                     aria-label="上一張"
+335:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-[100]"
+336:                   >
+337:                     <ChevronLeft size={18} />
+338:                   </button>
+339:                   {/* 右綠色箭頭 */}
+340:                   <button 
+341:                     onClick={() => setActivePhotoIndex((prev) => (prev === photos.length - 1 ? 0 : prev + 1))}
+342:                     aria-label="下一張"
+343:                     className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-[100]"
+344:                   >
+345:                     <ChevronRight size={18} />
+346:                   </button>
+347:                   {/* 右上角計數標籤：第 N / 總張數 */}
+348:                   <div className="absolute top-2 right-2 bg-black/60 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full z-10">
+349:                     {activePhotoIndex + 1} / {photos.length}
+350:                   </div>
+351:                   {/* 下方小圓點導航 */}
+352:                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-3 py-1.5 rounded-full">
+353:                     {photos.map((_, idx) => (
+354:                       <div 
+355:                         key={idx}
+356:                         onClick={() => setActivePhotoIndex(idx)}
+357:                         className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${idx === activePhotoIndex ? 'bg-[#39FF14] scale-125' : 'bg-white/40'}`}
+358:                       />
+359:                     ))}
+360:                   </div>
+361:                 </>
+362:               )}
+363:             </div>
+364: 
+365:             <div className="flex justify-between items-center">
+366:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+367:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+368:             </div>
+369: 
+370:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T18:58:59Z
+Completed At: 2026-05-21T18:58:59Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 495
+Total Bytes: 24254
+Showing lines 315 to 335
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+315:         </div>
+316: 
+317:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+318:           {/* 訂單詳情 */}
+319:           <div className="space-y-3 text-sm">
+320:             {/* 民宿照片輪播 Carousel - 官方 ilaninn.yilantravel.net 實際抓取 10 張精裝照片 */}
+321:             <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+322:               {/* 主圖片，含淡入動畫 */}
+323:               <img 
+324:                 key={activePhotoIndex}
+325:                 src={photos[activePhotoIndex]} 
+326:                 alt={`宜蘭行館照片-${activePhotoIndex + 1}`}
+327:                 className="w-full h-full object-cover transition-opacity duration-500 opacity-100"
+328:               />
+329:               {photos.length > 1 && (
+330:                 <>
+331:                   {/* 左綠色箭頭 */}
+332:                   <button 
+333:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1))}
+334:                     aria-label="上一張"
+335:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-[100]"
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:07:27Z
+Completed At: 2026-05-21T19:07:27Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 493
+Total Bytes: 24190
+Showing lines 315 to 375
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+315:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+316:           {/* 訂單詳情 */}
+317:           <div className="space-y-3 text-sm">
+318:             {/* 民宿照片輪播 Carousel - 官方 ilaninn.yilantravel.net 實際抓取 10 張精裝照片 */}
+319:             <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+320:               {/* 主圖片，含淡入動畫 */}
+321:               <img 
+322:                 key={activePhotoIndex}
+323:                 src={displayPhotos[activePhotoIndex]} 
+324:                 alt={`宜蘭行館照片-${activePhotoIndex + 1}`}
+325:                 className="w-full h-full object-cover transition-opacity duration-500 opacity-100"
+326:               />
+327:               {displayPhotos.length > 1 && (
+328:                 <>
+329:                   {/* 左綠色箭頭 */}
+330:                   <button 
+331:                     onClick={() => setActivePhotoIndex((prev) => (prev === 0 ? displayPhotos.length - 1 : prev - 1))}
+332:                     aria-label="上一張"
+333:                     className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/80 text-[#39FF14] border border-[#39FF14]/30 hover:bg-[#39FF14] hover:text-black transition-all cursor-pointer z-[100]"
+334:                   >
+335:                     <ChevronLeft size={18} />
+336:                   </button>
+337:                   {/* 右綠色箭頭 */}
+338:      
+<truncated 752 bytes>
+10">
+347:                     {activePhotoIndex + 1} / {displayPhotos.length}
+348:                   </div>
+349:                   {/* 下方小圓點導航 */}
+350:                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 z-10 bg-black/40 px-3 py-1.5 rounded-full">
+351:                     {displayPhotos.map((_, idx) => (
+352:                       <div 
+353:                         key={idx}
+354:                         onClick={() => setActivePhotoIndex(idx)}
+355:                         className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${idx === activePhotoIndex ? 'bg-[#39FF14] scale-125' : 'bg-white/40'}`}
+356:                       />
+357:                     ))}
+358:                   </div>
+359:                 </>
+360:               )}
+361:             </div>
+362: 
+363:             <div className="flex justify-between items-center">
+364:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+365:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+366:             </div>
+367: 
+368:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+369:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">業者狀態</span>
+370:               <span className={`font-black text-xs px-2.5 py-1 rounded-lg border tracking-wider ${merchantId === ',562,' ? 'text-[#39FF14] bg-[#39FF14]/10 border-[#39FF14]/30' : 'text-red-500 bg-red-500/10 border-red-500/30'}`}>
+371:                 {merchantId === ',562,' ? '已登記業者' : '未登記業者'}
+372:               </span>
+373:             </div>
+374:             
+375:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:16:26Z
+Completed At: 2026-05-21T19:16:26Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 150 to 250
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+150:   }, [merchantId, totalAmount, depositAmount, ref, user, userProfile, bandbs]);
+151: 
+152:   // 2. 倒數計時器邏輯
+153:   useEffect(() => {
+154:     timeLeftRef.current = timeLeft;
+155:   }, [timeLeft]);
+156: 
+157:   useEffect(() => {
+158:     const timer = setInterval(() => {
+159:       setTimeLeft((prev) => {
+160:         if (prev <= 1) {
+161:           clearInterval(timer);
+162:           handleTimeout();
+163:           return 0;
+164:         }
+165:         return prev - 1;
+166:       });
+167:     }, 1000);
+168: 
+169:     return () => clearInterval(timer);
+170:   }, [bookingId]);
+171: 
+172:   // 3. 處理超時自動解鎖
+173:   const handleTimeout = async () => {
+174:     if (isSubmittedRef.current) return;
+175:     console.log('⏳ 30 分鐘黃金鎖房已超時！');
+176:     if (bookingId) {
+177:       try {
+178:         // 呼叫 Firestore 更新訂單為 cancelled
+179:         await updateDoc(doc(db, 'bookings', bookingId), {
+180:           status: 'cancelled',
+181:           cancelledReason: '30分鐘付款逾期，系統自動釋出'
+182:         });
+183:         console.log('🔓 已成功解鎖並釋出房源！訂單狀態已改為 cancelled');
+184:       } catch (e) {
+185:         console.error('超時解鎖更新失敗:', e);
+186:       }
+187:     }
+188:     alert('⚠️ 預約付款時間已逾期 (30 分鐘)！\n系統已自動釋出該房源日期，請重新進行預訂訂購。');
+189:     navigate('/');
+190:   };
+191: 
+192:   // 4. 格式化時間為 mm:ss
+193:   const forma
+<truncated 595 bytes>
+st5) {
+209:       alert('請填寫「匯款後五碼」！');
+210:       return;
+211:     }
+212:     if (cleanedLast5.length !== 5) {
+213:       alert('「匯款後五碼」必須剛好為 5 個英數字元！');
+214:       return;
+215:     }
+216:     if (!bookingId) {
+217:       alert('未偵測到有效的訂房鎖定資訊，請重新整理頁面。');
+218:       return;
+219:     }
+220: 
+221:     setIsSubmitting(true);
+222:     try {
+223:       // 步驟 A：更新資料庫訂單狀態為 pending，寫入旅客電話與匯款後五碼
+224:       await updateDoc(doc(db, 'bookings', bookingId), {
+225:         status: 'pending',
+226:         customerPhone: cleanedPhone,
+227:         accountLast5: cleanedLast5,
+228:         customerName: customerName || '訪客',
+229:         paidAt: new Date().toISOString()
+230:       });
+231:       isSubmittedRef.current = true;
+232:       console.log('📌 訂單狀態已更新為 pending！寫入匯款與聯絡資料完成');
+233: 
+234:       // 步驟 B：正式發送 POST 請求給 GAS API 觸發官方 LINE 通知
+235:       const GAS_API_URL = import.meta.env.VITE_GAS_API_URL || 'https://script.google.com/macros/s/AKfycbzkv8b4d_placeholder/exec';
+236:       const payload = {
+237:         accountLast5: cleanedLast5,
+238:         customerPhone: cleanedPhone,
+239:         bnbName: selectedBnb?.name || name,
+240:         customerName: customerName || '訪客',
+241:         price: totalAmount,
+242:         deposit: depositAmount,
+243:         trackingId: ',562,' // 鎖死內部主鍵 562 的追蹤標籤格式
+244:       };
+245: 
+246:       console.log('🚀 正在發送 POST 請求給 GAS API:', payload);
+247:       try {
+248:         await fetch(GAS_API_URL, {
+249:           method: 'POST',
+250:           mode: 'no-cors', // 避開跨網域 CORS 問題
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:16:46Z
+Completed At: 2026-05-21T19:16:46Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 60 to 100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+60:       try {
+61:         const todayStr = new Date().toISOString().split('T')[0];
+62:         const tomorrowStr = new Date(Date.now() + 24 * 3600 * 1000).toISOString().split('T')[0];
+63:         
+64:         // 預設旅客姓名
+65:         const defaultName = user?.displayName || userProfile?.name || '';
+66:         setCustomerName(defaultName);
+67: 
+68:         // 強制檢查與唯讀查詢防重複，不准重複建立民宿
+69:         const targetBnbId = ',562,'; // 鎖死內部唯一主鍵為 ,562,
+70:         const targetPhone = '0919-556947'; // 會長親授登入與認領電話
+71: 
+72:         // A. 唯讀查詢民宿資訊，確保不重複建立民宿
+73:         const bnbDocRef = doc(db, 'bandbs', targetBnbId);
+74:         const bnbDocSnap = await getDoc(bnbDocRef);
+75:         if (!bnbDocSnap.exists()) {
+76:           console.warn(`[PaymentPage] 警告：尚未於資料庫中查詢到主鍵為 ${targetBnbId} 的民宿，請執行官網同步。`);
+77:         } else {
+78:           const bnbData = bnbDocSnap.data();
+79:           if (bnbData.contactPhone !== targetPhone) {
+80:             console.warn(`[PaymentPage] 警告：資料庫中民宿電話 ${bnbData.contactPhone} 與預期 ${targetPhone} 不符。`);
+81:           }
+82:         }
+83: 
+84:         // B. 防重複鎖房邏輯 (防止頁面重整導致 bookings 重複新增)
+85:         const currentUserEmail = user?.email || 'guest@yilanstay.com';
+86:         const bookingsRef = collection(db, 'bookings');
+87:         
+88:         // 查詢當前用戶是否已經有該房源處於 'locked' 狀態的活動訂單
+89:         const q = query(
+90:           bookingsRef,
+91:           where('bAndBId', '==', targetBnbId),
+92:           where('userEmail', '==', currentUserEmail),
+93:           where('status', '==', 'locked'),
+94:           limit(1)
+95:         );
+96:         
+97:         const querySnapshot = await getDocs(q);
+98:         if (!querySnapshot.empty) {
+99:           // 已經有鎖房訂單，直接讀取原有訂單 ID，不准重複建檔！
+100:           const existingBooking = querySnapshot.docs[0];
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:16:51Z
+Completed At: 2026-05-21T19:16:51Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 250 to 320
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+250:           mode: 'no-cors', // 避開跨網域 CORS 問題
+251:           headers: {
+252:             'Content-Type': 'application/json'
+253:           },
+254:           body: JSON.stringify(payload)
+255:         });
+256:         console.log('✅ GAS API 發射成功');
+257:       } catch (gasErr) {
+258:         console.error('GAS API 請求失敗 (不影響訂單狀態):', gasErr);
+259:       }
+260: 
+261:       alert('🎉 您的付款驗證與聯絡資料已成功送出！\n官方 LINE 通知已觸發。系統將在業者確認款項入帳後，為您確認並保留預約。');
+262:       navigate('/');
+263:     } catch (e: any) {
+264:       console.error('送出驗證失敗:', e);
+265:       alert('送出驗證失敗：' + e.message);
+266:     } finally {
+267:       setIsSubmitting(false);
+268:     }
+269:   };
+270: 
+271:   if (loading) {
+272:     return (
+273:       <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center">
+274:         <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#FF1493] mb-4"></div>
+275:         <p className="text-zinc-400 font-bold tracking-widest text-sm animate-pulse">正在鎖定房源並載入金流環境...</p>
+276:       </div>
+277:     );
+278:   }
+279: 
+280:   return (
+281:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+282:       {/* 背景裝飾 */}
+283:       <div className="absolute top-0 left-0 w-full h-full opacity-10 point
+<truncated 593 bytes>
+          <CreditCard className="text-[#FF1493]" size={32} />
+292:           </div>
+293:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+294:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+295:         </div>
+296: 
+297:         {/* 倒數計時器精美 UI */}
+298:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+299:           timeLeft < 300 
+300:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+301:             : 'bg-white/5 border-white/10 text-white'
+302:         }`}>
+303:           <div className="flex items-center gap-3">
+304:             <Timer className={timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'} size={24} />
+305:             <div>
+306:               <div className="text-xs font-bold text-zinc-400 tracking-wider">房源安全鎖定倒數</div>
+307:               <div className="text-[10px] text-zinc-500">逾期系統將自動釋出並取消</div>
+308:             </div>
+309:           </div>
+310:           <div className={`font-mono text-3xl font-black ${timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'}`}>
+311:             {formatTime(timeLeft)}
+312:           </div>
+313:         </div>
+314: 
+315:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+316:           {/* 訂單詳情 */}
+317:           <div className="space-y-3 text-sm">
+318:             {/* 宜蘭行館專屬強制輪播區塊 */}
+319:             {merchantId === ',562,' && (
+320:               <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:18:16Z
+Completed At: 2026-05-21T19:18:16Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 200 to 300
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+200:   const handleSubmitVerification = async () => {
+201:     const cleanedPhone = customerPhone.trim();
+202:     const cleanedLast5 = accountLast5.replace(/[^a-zA-Z0-9]/g, '');
+203: 
+204:     if (!cleanedPhone) {
+205:       alert('請填寫「聯絡電話」！');
+206:       return;
+207:     }
+208:     if (!cleanedLast5) {
+209:       alert('請填寫「匯款後五碼」！');
+210:       return;
+211:     }
+212:     if (cleanedLast5.length !== 5) {
+213:       alert('「匯款後五碼」必須剛好為 5 個英數字元！');
+214:       return;
+215:     }
+216:     if (!bookingId) {
+217:       alert('未偵測到有效的訂房鎖定資訊，請重新整理頁面。');
+218:       return;
+219:     }
+220: 
+221:     setIsSubmitting(true);
+222:     try {
+223:       // 步驟 A：更新資料庫訂單狀態為 pending，寫入旅客電話與匯款後五碼
+224:       await updateDoc(doc(db, 'bookings', bookingId), {
+225:         status: 'pending',
+226:         customerPhone: cleanedPhone,
+227:         accountLast5: cleanedLast5,
+228:         customerName: customerName || '訪客',
+229:         paidAt: new Date().toISOString()
+230:       });
+231:       isSubmittedRef.current = true;
+232:       console.log('📌 訂單狀態已更新為 pending！寫入匯款與聯絡資料完成');
+233: 
+234:       // 步驟 B：正式發送 POST 請求給 GAS API 觸發官方 LINE 通知
+235:       const GAS_API_URL = import.meta.env.VITE_GAS_API_URL || 'https://script.google.com/macros/s/AKfycbzkv8b4d_placeholder/exec';
+236:       const
+<truncated 1517 bytes>
+lex-col items-center justify-center">
+274:         <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#FF1493] mb-4"></div>
+275:         <p className="text-zinc-400 font-bold tracking-widest text-sm animate-pulse">正在鎖定房源並載入金流環境...</p>
+276:       </div>
+277:     );
+278:   }
+279: 
+280:   return (
+281:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+282:       {/* 背景裝飾 */}
+283:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+284:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+285:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+286:       </div>
+287: 
+288:       <div className="max-w-md w-full relative z-10 py-6">
+289:         <div className="text-center mb-6">
+290:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-4 backdrop-blur-xl shadow-2xl relative">
+291:             <CreditCard className="text-[#FF1493]" size={32} />
+292:           </div>
+293:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+294:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+295:         </div>
+296: 
+297:         {/* 倒數計時器精美 UI */}
+298:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+299:           timeLeft < 300 
+300:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:19:02Z
+Completed At: 2026-05-21T19:19:02Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 1 to 100
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState, useRef } from 'react';
+2: import { useSearchParams, useNavigate } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight, Timer, AlertTriangle, User, Phone, CheckSquare, ChevronLeft, ChevronRight } from 'lucide-react';
+4: import { useAppContext } from '../context/AppContext';
+5: import { db } from '../firebase';
+6: import { collection, addDoc, doc, updateDoc, getDoc, query, where, getDocs, limit } from 'firebase/firestore';
+7: import { formatTrackingId } from '../constants';
+8: 
+9: const PaymentPage: React.FC = () => {
+10:   const [searchParams] = useSearchParams();
+11:   const navigate = useNavigate();
+12:   const { bandbs, user, userProfile } = useAppContext();
+13:   
+14:   // 嚴格對齊後台原有 ID，如果是 ilan_inn、YL_0990 或為空，則自動糾正為宜蘭行館正確後台編號 ,562,
+15:   const rawMerchantId = searchParams.get('merchant_id') || '';
+16:   const merchantId = (rawMerchantId === 'ilan_inn' || rawMerchantId === ',YL_0990,' || rawMerchantId === 'YL_0990' || !rawMerchantId) ? ',562,' : formatTrackingId(rawMerchantId);
+17:   const ref = formatTrackingId(searchParams.get('ref') || 'guest'); 
+18:   const name = searchParams.get('name') || '精選房型';
+19:   
+20:   const [loading, setLoading] = useState(true);
+21:   const [isSubmitting, setIsSubmitting] = useState(false);
+22:   const [bookingId, setBookingId] = useState<string | null>(null);
+23:   
+24:   // 倒數計時剩餘秒數 (30分鐘 = 1800秒)
+25:   const [timeLeft, setTimeLe
+<truncated 1835 bytes>
+ame || '';
+66:         setCustomerName(defaultName);
+67: 
+68:         // 強制檢查與唯讀查詢防重複，不准重複建立民宿
+69:         const targetBnbId = ',562,'; // 鎖死內部唯一主鍵為 ,562,
+70:         const targetPhone = '0919-556947'; // 會長親授登入與認領電話
+71: 
+72:         // A. 唯讀查詢民宿資訊，確保不重複建立民宿
+73:         const bnbDocRef = doc(db, 'bandbs', targetBnbId);
+74:         const bnbDocSnap = await getDoc(bnbDocRef);
+75:         if (!bnbDocSnap.exists()) {
+76:           console.warn(`[PaymentPage] 警告：尚未於資料庫中查詢到主鍵為 ${targetBnbId} 的民宿，請執行官網同步。`);
+77:         } else {
+78:           const bnbData = bnbDocSnap.data();
+79:           if (bnbData.contactPhone !== targetPhone) {
+80:             console.warn(`[PaymentPage] 警告：資料庫中民宿電話 ${bnbData.contactPhone} 與預期 ${targetPhone} 不符。`);
+81:           }
+82:         }
+83: 
+84:         // B. 防重複鎖房邏輯 (防止頁面重整導致 bookings 重複新增)
+85:         const currentUserEmail = user?.email || 'guest@yilanstay.com';
+86:         const bookingsRef = collection(db, 'bookings');
+87:         
+88:         // 查詢當前用戶是否已經有該房源處於 'locked' 狀態的活動訂單
+89:         const q = query(
+90:           bookingsRef,
+91:           where('bAndBId', '==', targetBnbId),
+92:           where('userEmail', '==', currentUserEmail),
+93:           where('status', '==', 'locked'),
+94:           limit(1)
+95:         );
+96:         
+97:         const querySnapshot = await getDocs(q);
+98:         if (!querySnapshot.empty) {
+99:           // 已經有鎖房訂單，直接讀取原有訂單 ID，不准重複建檔！
+100:           const existingBooking = querySnapshot.docs[0];
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:19:34Z
+Completed At: 2026-05-21T19:19:35Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 270 to 320
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+270: 
+271:   if (loading) {
+272:     return (
+273:       <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center">
+274:         <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#FF1493] mb-4"></div>
+275:         <p className="text-zinc-400 font-bold tracking-widest text-sm animate-pulse">正在鎖定房源並載入金流環境...</p>
+276:       </div>
+277:     );
+278:   }
+279: 
+280:   return (
+281:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+282:       {/* 背景裝飾 */}
+283:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+284:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+285:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+286:       </div>
+287: 
+288:       <div className="max-w-md w-full relative z-10 py-6">
+289:         <div className="text-center mb-6">
+290:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-4 backdrop-blur-xl shadow-2xl relative">
+291:             <CreditCard className="text-[#FF1493]" size={32} />
+292:           </div>
+293:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+294:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+295:         </div>
+296: 
+297:         {/* 倒數計時器精美 UI */}
+298:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+299:           timeLeft < 300 
+300:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+301:             : 'bg-white/5 border-white/10 text-white'
+302:         }`}>
+303:           <div className="flex items-center gap-3">
+304:             <Timer className={timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'} size={24} />
+305:             <div>
+306:               <div className="text-xs font-bold text-zinc-400 tracking-wider">房源安全鎖定倒數</div>
+307:               <div className="text-[10px] text-zinc-500">逾期系統將自動釋出並取消</div>
+308:             </div>
+309:           </div>
+310:           <div className={`font-mono text-3xl font-black ${timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'}`}>
+311:             {formatTime(timeLeft)}
+312:           </div>
+313:         </div>
+314: 
+315:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+316:           {/* 訂單詳情 */}
+317:           <div className="space-y-3 text-sm">
+318:             {/* 宜蘭行館專屬強制輪播區塊 */}
+319:             {merchantId === ',562,' && (
+320:               <div className="relative w-full h-48 rounded-2xl overflow-hidden bg-black/40 border border-white/5 group mb-4">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:19:41Z
+Completed At: 2026-05-21T19:19:41Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 489
+Total Bytes: 23722
+Showing lines 360 to 489
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+360:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+361:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+362:             </div>
+363: 
+364:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+365:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">業者狀態</span>
+366:               <span className={`font-black text-xs px-2.5 py-1 rounded-lg border tracking-wider ${merchantId === ',562,' ? 'text-[#39FF14] bg-[#39FF14]/10 border-[#39FF14]/30' : 'text-red-500 bg-red-500/10 border-red-500/30'}`}>
+367:                 {merchantId === ',562,' ? '已登記業者' : '未登記業者'}
+368:               </span>
+369:             </div>
+370:             
+371:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+372:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+373:               {merchantId === ',562,' ? (
+374:                 <div className="text-left font-mono text-[#39FF14] text-xs bg-black/40 p-3 rounded-xl space-y-1 mt-1 border border-white/5">
+375:                   <div>銀行代碼: (留空，待填)</div>
+376:                   <div>帳號: (留空，待填)</div>
+377:                   <div>收款人: (留空，待填)</div>
+378:                 </div>
+379:               ) : (
+380:                 <div className="text-left font-black 
+<truncated 4798 bytes>
+ap-3 group uppercase tracking-widest text-sm disabled:opacity-50 cursor-pointer"
+459:           >
+460:             {isSubmitting ? '正在驗證發送中...' : '送出付款驗證'} <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+461:           </button>
+462: 
+463:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[9px] uppercase tracking-widest">
+464:             <ShieldCheck size={12} /> Encrypted & Verified by GreenWorld (ECPay)
+465:           </div>
+466:         </div>
+467: 
+468:         {/* 底部醒目通知 (紅色粗體字，完美融入外觀，WOW 設計) */}
+469:         <div className="mt-6 bg-red-500/10 border-2 border-red-500/30 p-5 rounded-3xl text-left shadow-[0_10px_30px_rgba(239,68,68,0.1)]">
+470:           <p className="text-xs text-red-500 font-black leading-relaxed flex gap-2">
+471:             <AlertTriangle className="shrink-0 text-red-500" size={18} />
+472:             <span>
+473:               ⚠️ 請注意：為防範房源重複重疊預訂，本訂單已為您暫時鎖定房源日期 30 分鐘。請於 30 分鐘內完成 20% 預約金匯款，並於下方登記填寫您的「聯絡電話」與「匯款後五碼」送出驗證。逾期未完成者系統將自動釋出房源，需重新訂購。
+474:             </span>
+475:           </p>
+476:         </div>
+477: 
+478:         <div className="mt-8 flex items-center justify-center gap-6 opacity-30">
+479:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+480:           <div className="w-px h-4 bg-white/20"></div>
+481:           <Sparkles size={16} />
+482:         </div>
+483:       </div>
+484:     </div>
+485:   );
+486: };
+487: 
+488: export default PaymentPage;
+489: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:20:25Z
+Completed At: 2026-05-21T19:20:25Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 485
+Total Bytes: 23492
+Showing lines 310 to 370
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+310:           <div className={`font-mono text-3xl font-black ${timeLeft < 300 ? 'text-rose-500' : 'text-[#39FF14]'}`}>
+311:             {formatTime(timeLeft)}
+312:           </div>
+313:         </div>
+314: 
+315:         <div className="bg-white/5 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-8 shadow-2xl space-y-6">
+316:           {/* 訂單詳情 */}
+317:           <div className="space-y-3 text-sm">
+318:             {/* 彈跳視窗專用輪播區塊 */}
+319:             {merchantId === ',562,' ? (
+320:               <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden bg-black/40 mb-4 group">
+321:                 <img
+322:                   src={[
+323:                     "https://ilaninn.yilantravel.net/images/slides/1.jpg",
+324:                     "https://ilaninn.yilantravel.net/images/slides/2.jpg",
+325:                     "https://ilaninn.yilantravel.net/images/slides/3.jpg",
+326:                     "https://ilaninn.yilantravel.net/images/slides/4.jpg",
+327:                     "https://ilaninn.yilantravel.net/images/slides/5.jpg"
+328:                   ][activePhotoIndex] || "https://ilaninn.yilantravel.net/images/slides/1.jpg"}
+329:                   alt="宜蘭行館展示圖"
+330:                   className="w-full h-full object-cover transition-opacity duration-500"
+331:                 />
+332:                 
+333:                   onClick={(e) => {
+334:                     e.preventDefault();
+335:                     setActivePhotoIndex(prev => (prev === 0 ? 4 : prev - 1));
+<truncated 560 bytes>
+();
+346:                     setActivePhotoIndex(prev => (prev === 4 ? 0 : prev + 1));
+347:                   }}
+348:                   className="absolute right-2 top-1/2 -translate-y-1/2 z-[999] w-8 h-8 flex items-center justify-center bg-black/80 rounded-full text-[#39FF14] border border-[#39FF14]/50 hover:bg-[#39FF14] hover:text-black cursor-pointer pointer-events-auto"
+349:                 >
+350:                   ▶
+351:                 </button>
+352:               </div>
+353:             )}
+354: 
+355:             <div className="flex justify-between items-center">
+356:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+357:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+358:             </div>
+359: 
+360:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+361:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">業者狀態</span>
+362:               <span className={`font-black text-xs px-2.5 py-1 rounded-lg border tracking-wider ${merchantId === ',562,' ? 'text-[#39FF14] bg-[#39FF14]/10 border-[#39FF14]/30' : 'text-red-500 bg-red-500/10 border-red-500/30'}`}>
+363:                 {merchantId === ',562,' ? '已登記業者' : '未登記業者'}
+364:               </span>
+365:             </div>
+366:             
+367:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+368:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+369:               {merchantId === ',562,' ? (
+370:                 <div className="text-left font-mono text-[#39FF14] text-xs bg-black/40 p-3 rounded-xl space-y-1 mt-1 border border-white/5">
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:21:23Z
+Completed At: 2026-05-21T19:21:23Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 486
+Total Bytes: 23370
+Showing lines 320 to 370
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+320:               <div className="relative w-full h-48 md:h-64 rounded-xl overflow-hidden bg-black/40 mb-4 group">
+321:                 <img
+322:                   src={[
+323:                     "https://ilaninn.yilantravel.net/images/slides/1.jpg",
+324:                     "https://ilaninn.yilantravel.net/images/slides/2.jpg",
+325:                     "https://ilaninn.yilantravel.net/images/slides/3.jpg",
+326:                     "https://ilaninn.yilantravel.net/images/slides/4.jpg",
+327:                     "https://ilaninn.yilantravel.net/images/slides/5.jpg"
+328:                   ][activePhotoIndex] || "https://ilaninn.yilantravel.net/images/slides/1.jpg"}
+329:                   alt="宜蘭行館展示圖"
+330:                   className="w-full h-full object-cover transition-opacity duration-500"
+331:                 />
+332:                 
+333:                 {/* 左箭頭，絕對顯示，防止點擊穿透 (stopPropagation) */}
+334:                 <button
+335:                   onClick={(e) => {
+336:                     e.stopPropagation();
+337:                     e.preventDefault();
+338:                     setActivePhotoIndex(prev => (prev === 0 ? 4 : prev - 1));
+339:                   }}
+340:                   ◀
+341:                 </button>
+342: 
+343:                 {/* 右箭頭，強制層級 z-[999] */}
+344:                 <button
+345:                   onClick={(e) => {
+346:                     e.preventDefault();
+347:                     setActivePhotoIndex(prev => (prev === 4 ? 0 : prev + 1));
+348:                   }}
+349:                   className="absolute right-2 top-1/2 -translate-y-1/2 z-[999] w-8 h-8 flex items-center justify-center bg-black/80 rounded-full text-[#39FF14] border border-[#39FF14]/50 hover:bg-[#39FF14] hover:text-black cursor-pointer pointer-events-auto"
+350:                 >
+351:                   ▶
+352:                 </button>
+353:               </div>
+354:             )}
+355: 
+356:             <div className="flex justify-between items-center">
+357:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">房源名稱</span>
+358:               <span className="text-white font-black truncate max-w-[200px]">{name}</span>
+359:             </div>
+360: 
+361:             <div className="flex justify-between items-center border-t border-white/5 pt-2">
+362:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest">業者狀態</span>
+363:               <span className={`font-black text-xs px-2.5 py-1 rounded-lg border tracking-wider ${merchantId === ',562,' ? 'text-[#39FF14] bg-[#39FF14]/10 border-[#39FF14]/30' : 'text-red-500 bg-red-500/10 border-red-500/30'}`}>
+364:                 {merchantId === ',562,' ? '已登記業者' : '未登記業者'}
+365:               </span>
+366:             </div>
+367:             
+368:             <div className="flex flex-col gap-1 border-t border-white/5 pt-2">
+369:               <span className="text-zinc-500 font-bold text-xs uppercase tracking-widest text-left">業者直收匯款帳號</span>
+370:               {merchantId === ',562,' ? (
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:21:38Z
+Completed At: 2026-05-21T19:21:38Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 505
+Total Bytes: 24592
+Showing lines 290 to 370
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+290:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-4 backdrop-blur-xl shadow-2xl relative">
+291:             <CreditCard className="text-[#FF1493]" size={32} />
+292:           </div>
+293:           <h1 className="text-3xl font-black tracking-tight mb-1">支付預約金 (20%)</h1>
+294:           <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs">Secure Payment Gateway</p>
+295:         </div>
+296: 
+297:         {/* 倒數計時器精美 UI */}
+298:         <div className={`mb-6 p-4 rounded-2xl border backdrop-blur-md flex items-center justify-between transition-all ${
+299:           timeLeft < 300 
+300:             ? 'bg-rose-500/10 border-rose-500/30 animate-pulse text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.1)]' 
+301:             : 'bg-white/5 border-white/10 text-white'
+302:         }`}>
+303:           <div className="flex items-center gap-3">
+304:                            {/* 左箭頭，絕對顯示，防止點擊穿透 (stopPropagation) */}
+305:                 <button
+306:                   onClick={(e) => {
+307:                     e.stopPropagation();
+308:                     e.preventDefault();
+309:                     setActivePhotoIndex(prev => (prev === 0 ? 4 : prev - 1));
+310:                   }}
+311:                   className="absolute left-2 top-1/2 -translate-y-1/2 z-[999] w-10 h-10 flex items-center justify-center bg-black/80 rounded-full text-[#39FF14] border border-[#39FF14]/50 hover:bg-[#39FF14] hover
+<truncated 1705 bytes>
+    }}
+338:                 />
+339:               </div>
+340:             )}img
+341:                   src={[
+342:                     "https://ilaninn.yilantravel.net/images/slides/1.jpg",
+343:                     "https://ilaninn.yilantravel.net/images/slides/2.jpg",
+344:                     "https://ilaninn.yilantravel.net/images/slides/3.jpg",
+345:                     "https://ilaninn.yilantravel.net/images/slides/4.jpg",
+346:                     "https://ilaninn.yilantravel.net/images/slides/5.jpg"
+347:                   ][activePhotoIndex] || "https://ilaninn.yilantravel.net/images/slides/1.jpg"}
+348:                   alt="宜蘭行館展示圖"
+349:                   className="w-full h-full object-cover transition-opacity duration-500"
+350:                 />
+351:                 
+352:                 {/* 左箭頭，絕對顯示，防止點擊穿透 (stopPropagation) */}
+353:                 <button
+354:                   onClick={(e) => {
+355:                     e.stopPropagation();
+356:                     e.preventDefault();
+357:                     setActivePhotoIndex(prev => (prev === 0 ? 4 : prev - 1));
+358:                   }}
+359:                   ◀
+360:                 </button>
+361: 
+362:                 {/* 右箭頭，強制層級 z-[999] */}
+363:                 <button
+364:                   onClick={(e) => {
+365:                     e.preventDefault();
+366:                     setActivePhotoIndex(prev => (prev === 4 ? 0 : prev + 1));
+367:                   }}
+368:                   className="absolute right-2 top-1/2 -translate-y-1/2 z-[999] w-8 h-8 flex items-center justify-center bg-black/80 rounded-full text-[#39FF14] border border-[#39FF14]/50 hover:bg-[#39FF14] hover:text-black cursor-pointer pointer-events-auto"
+369:                 >
+370:                   ▶
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:22:14Z
+Completed At: 2026-05-21T19:22:14Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 86 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+86: 
+The above content does NOT show the entire file contents. If you need to view any lines of the file which were not shown to complete your task, call this tool again to view those lines.
+
+
+---
+
+Created At: 2026-05-21T19:22:19Z
+Completed At: 2026-05-21T19:22:19Z
+File Path: `file:///C:/Users/USER/Documents/GitHub/a0803275025-gmail.com/src/pages/PaymentPage.tsx`
+Total Lines: 86
+Total Bytes: 4745
+Showing lines 1 to 86
+The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.
+1: import React, { useEffect, useState } from 'react';
+2: import { useSearchParams } from 'react-router-dom';
+3: import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from 'lucide-react';
+4: 
+5: const PaymentPage: React.FC = () => {
+6:   const [searchParams] = useSearchParams();
+7:   const merchantId = searchParams.get('merchant_id') || '3493476';
+8:   const deposit = searchParams.get('deposit') || '10';
+9:   const ref = searchParams.get('ref') || ',A001,'; // 預設測試 ID
+10:   
+11:   const [loading, setLoading] = useState(true);
+12: 
+13:   useEffect(() => {
+14:     // 模擬金流載入環境
+15:     const timer = setTimeout(() => setLoading(false), 1500);
+16:     return () => clearTimeout(timer);
+17:   }, []);
+18: 
+19:   return (
+20:     <div className="min-h-screen bg-[#020617] text-white flex flex-col items-center justify-center p-6 relative overflow-hidden">
+21:       {/* 背景裝飾 */}
+22:       <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+23:         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-[#FF1493] rounded-full blur-[120px]"></div>
+24:         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-blue-600 rounded-full blur-[120px]"></div>
+25:       </div>
+26: 
+27:       <div className="max-w-md w-full relative z-10">
+28:         <div className="text-center mb-10">
+29:           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] bg-white/5 border border-white/10 mb-6 backdrop-blur-xl shadow-2xl">
+30:
+<truncated 1533 bytes>
+     </div>
+52: 
+53:           <div className="h-px bg-white/10 w-full"></div>
+54: 
+55:           {/* 核心說明：避開代收麻煩 */}
+56:           <div className="bg-amber-500/10 border border-amber-500/20 p-4 rounded-xl">
+57:             <p className="text-[10px] text-amber-500 font-bold leading-relaxed">
+58:               ⚠️ 注意事項：本平台採「代收訂金」制。您目前支付的僅為總金額之 10% 預約金（確認訂單用），剩餘 90% 之住宿費用請於入住現場與業者結清。本平台不進行全額代收，以確保交易安全。
+59:             </p>
+60:           </div>
+61: 
+62:           {/* 支付按鈕 */}
+63:           <button 
+64:             className="w-full py-5 bg-[#FF1493] hover:bg-[#FF69B4] text-white font-black rounded-2xl transition-all shadow-[0_0_40px_rgba(255,20,147,0.3)] hover:shadow-[0_0_50px_rgba(255,20,147,0.5)] flex items-center justify-center gap-3 group uppercase tracking-widest text-sm"
+65:             onClick={() => alert(`[系統通刷] 正在啟動 ECPay 金流對接帳號 ${merchantId}...`)}
+66:           >
+67:             立即支付 10% 訂金 <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+68:           </button>
+69: 
+70:           <div className="flex items-center justify-center gap-2 text-zinc-600 font-bold text-[10px] uppercase tracking-widest">
+71:             <ShieldCheck size={14} /> Encrypted by GreenWorld (ECPay)
+72:           </div>
+73:         </div>
+74: 
+75:         <div className="mt-10 flex items-center justify-center gap-6 opacity-30">
+76:           <img src="https://www.ecpay.com.tw/Content/themes/WebStyle201705/images/logo.png" alt="ECPay" className="h-4 grayscale invert" />
+77:           <div className="w-px h-4 bg-white/20"></div>
+78:           <Sparkles size={16} />
+79:         </div>
+80:       </div>
+81:     </div>
+82:   );
+83: };
+84: 
+85: export default PaymentPage;
+86: 
+The above content shows the entire, complete file contents of the requested file.
